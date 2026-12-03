@@ -592,6 +592,9 @@
                 </div>
             </div>
 
+            <!-- Aviso de filtros activos (inventario) -->
+            <div id="activeFiltersBanner" role="status" aria-live="polite" style="display:none;background:#fff7ed;border-bottom:1px solid #fdba74;padding:8px 14px;"></div>
+
             <div class="overflow-x-auto -mx-1 sm:mx-0">
                 <table class="w-full text-left text-xs sm:text-sm text-slate-600 min-w-[720px]">
                     <thead class="bg-slate-50 border-b border-slate-200 text-xs text-slate-500 uppercase font-semibold">
@@ -1203,7 +1206,7 @@
             <div class="bg-slate-900 px-5 py-3.5 flex items-center justify-between text-white shrink-0">
                 <h3 class="font-bold text-sm sm:text-base flex items-center space-x-2">
                     <i class="fa-solid fa-rotate-left text-brand-400"></i>
-                    <span>Verificación de Reingreso a Depósito</span>
+                    <span id="returnModalTitle">Verificación de Reingreso a Depósito</span>
                 </h3>
                 <button type="button" onclick="closeModal('returnModal')" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
@@ -1230,6 +1233,9 @@
                         <option value="warehouse">🏢 Depósito Central (Equipo Operativo / Disponible)</option>
                         <option value="maintenance">🛠️ Mantenimiento / Taller Técnico (Equipo con Falla / Revisión)</option>
                     </select>
+                    <p id="returnDestinationNote" class="hidden" style="display:none;margin-top:6px;padding:6px 10px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;color:#9a3412;font-size:11px;font-weight:600;">
+                        Todos los equipos reingresados por Oficina de Entrada pasan primero a Mantenimiento. Allí se revisan o formatean y luego el Departamento Técnico los envía a Depósito Central.
+                    </p>
                 </div>
 
                 <div id="returnMaintFields" class="hidden p-3 bg-rose-50/70 rounded-xl border border-rose-200 space-y-2">
@@ -1265,7 +1271,7 @@
                     <button type="button" onclick="closeModal('returnModal')" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">Cancelar</button>
                     <button type="button" id="btnSubmitReturn" onclick="processReturnToWarehouse(event)" class="px-5 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 cursor-pointer rounded-lg shadow transition flex items-center space-x-2">
                         <i class="fa-solid fa-circle-check"></i>
-                        <span>Confirmar Reingreso</span>
+                        <span id="returnSubmitLabel">Confirmar Reingreso</span>
                     </button>
                 </div>
             </form>
@@ -2747,7 +2753,7 @@ service cloud.firestore {
             { id: 'assign_combo', label: 'Asignar Combo Kit a agencias' },
             { id: 'send_to_maint', label: 'Enviar equipos de Depósito a Mantenimiento' },
             { id: 'return_from_maint', label: 'Retornar equipos de Mantenimiento a Depósito Central' },
-            { id: 'reingresar_equip', label: 'Reingresar equipos desde agencias (a Depósito o Mantenimiento)' },
+            { id: 'reingresar_equip', label: 'Reingresar equipos desde agencias (a Depósito o Mantenimiento; Oficina de Entrada solo a Mantenimiento)' },
             { id: 'confirm_cambio', label: 'Confirmar recepción de cambios (Reingresar cambio)' },
             { id: 'delete_records', label: 'Eliminar registros (equipos, agencias, receptores, categorías)' },
             { id: 'manage_system', label: 'Configurar mínimos de stock / Sincronizar nube / Restaurar respaldos' },
@@ -5672,7 +5678,85 @@ service cloud.firestore {
                 recFilter.value = '';
                 recFilter.dispatchEvent(new Event('change', { bubbles: true }));
             }
+            if (window.AtenasEstatus && typeof window.AtenasEstatus.setSoloRojo === 'function') window.AtenasEstatus.setSoloRojo(false);
             if (typeof updateCambioPendingUI === 'function') updateCambioPendingUI();
+            renderInventoryTable();
+        }
+
+        /* --- AVISO VISIBLE DE FILTROS ACTIVOS (INVENTARIO) --- */
+        function getActiveInventoryFilters() {
+            const list = [];
+            const val = id => (document.getElementById(id)?.value || '');
+            const selText = id => {
+                const el = document.getElementById(id);
+                return (el && el.selectedOptions && el.selectedOptions[0]) ? el.selectedOptions[0].text.trim() : '';
+            };
+            const q = val('filterSearch').trim();
+            if (q) list.push({ key: 'search', label: 'Búsqueda: "' + q + '"', strong: false });
+            if (val('filterType')) list.push({ key: 'type', label: 'Categoría: ' + (selText('filterType') || val('filterType')), strong: false });
+            if (val('filterReceptor')) list.push({ key: 'receptor', label: 'Receptor: ' + (selText('filterReceptor') || val('filterReceptor')), strong: false });
+            if (val('filterStatus')) list.push({ key: 'status', label: 'Estado: ' + (selText('filterStatus') || val('filterStatus')), strong: false });
+            const brand = val('filterBrand').trim();
+            if (brand) list.push({ key: 'brand', label: 'Marca: ' + brand, strong: false });
+            if (val('filterTransactionType')) list.push({ key: 'tx', label: 'Movimiento: ' + (selText('filterTransactionType') || val('filterTransactionType')), strong: false });
+            if (filterCambioPendingOnly) list.push({ key: 'cambio', label: 'Solo equipos de Reingresar cambio', strong: true });
+            if (window.AtenasEstatus && typeof window.AtenasEstatus.getSoloRojo === 'function' && window.AtenasEstatus.getSoloRojo()) {
+                list.push({ key: 'sinventas', label: 'Solo equipos en agencias sin ventas', strong: true });
+            }
+            return list;
+        }
+
+        function renderActiveFiltersBanner(resultCount) {
+            const box = document.getElementById('activeFiltersBanner');
+            if (!box) return;
+            const filters = getActiveInventoryFilters();
+            if (filters.length === 0) {
+                box.style.display = 'none';
+                box.innerHTML = '';
+                return;
+            }
+            const esc = (typeof escapeBatchHtml === 'function') ? escapeBatchHtml : (t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+            const chips = filters.map(f => {
+                const bg = f.strong ? '#c2410c' : '#ffedd5';
+                const fg = f.strong ? '#ffffff' : '#9a3412';
+                const bd = f.strong ? '#9a3412' : '#fdba74';
+                return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:' + bg + ';color:' + fg + ';border:1px solid ' + bd + ';">' +
+                    esc(f.label) +
+                    '<button type="button" onclick="clearActiveFilter(\'' + f.key + '\')" title="Quitar este filtro" aria-label="Quitar filtro: ' + esc(f.label) + '" style="border:0;background:rgba(0,0,0,.12);color:inherit;border-radius:999px;width:18px;height:18px;line-height:18px;font-size:11px;font-weight:800;cursor:pointer;padding:0;">✕</button>' +
+                    '</span>';
+            }).join('');
+            const empty = (typeof resultCount === 'number' && resultCount === 0)
+                ? '<div style="flex-basis:100%;font-size:11px;font-weight:700;color:#9a3412;">No hay resultados con los filtros activos. Quita alguno para ver más equipos.</div>'
+                : '';
+            box.innerHTML =
+                '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
+                '<span style="font-size:11px;font-weight:800;color:#9a3412;text-transform:uppercase;letter-spacing:.03em;"><i class="fa-solid fa-filter"></i> Filtros activos:</span>' +
+                chips +
+                '<button type="button" onclick="resetFilters()" style="margin-left:auto;padding:4px 10px;border-radius:8px;border:1px solid #c2410c;background:#ffffff;color:#c2410c;font-size:11px;font-weight:800;cursor:pointer;">Quitar todos los filtros</button>' +
+                empty +
+                '</div>';
+            box.style.display = 'block';
+        }
+
+        function clearActiveFilter(key) {
+            const clearField = (id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.value = '';
+                el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+            };
+            if (key === 'search') clearField('filterSearch');
+            else if (key === 'type') clearField('filterType');
+            else if (key === 'receptor') clearField('filterReceptor');
+            else if (key === 'status') clearField('filterStatus');
+            else if (key === 'brand') clearField('filterBrand');
+            else if (key === 'tx') clearField('filterTransactionType');
+            else if (key === 'cambio') {
+                filterCambioPendingOnly = false;
+                if (typeof updateCambioPendingUI === 'function') updateCambioPendingUI();
+            } else if (key === 'sinventas') {
+                if (window.AtenasEstatus && typeof window.AtenasEstatus.setSoloRojo === 'function') window.AtenasEstatus.setSoloRojo(false);
+            }
             renderInventoryTable();
         }
 
@@ -5904,6 +5988,8 @@ service cloud.firestore {
 
                 return matchesQuery && matchesType && matchesStatus && matchesBrand && matchesTransaction && matchesReceptor && matchesCambioPending;
             });
+
+            renderActiveFiltersBanner(filtered.length);
 
             if (filtered.length === 0) {
                 emptyMsg.classList.remove('hidden');
@@ -7882,6 +7968,35 @@ service cloud.firestore {
         }
 
         /* --- REINGRESO / DEVOLUCIÓN DE EQUIPO CON VERIFICACIÓN Y FIRMA --- */
+        // Regla fija: el usuario OFICINA DE ENTRADA solo puede reingresar equipos a Mantenimiento.
+        function isOfficeEntryRole() {
+            return typeof currentRole !== 'undefined' && currentRole === 'office_entry';
+        }
+
+        function applyReturnDestinationRules() {
+            const sel = document.getElementById('returnDestinationSelect');
+            if (!sel) return;
+            const restricted = isOfficeEntryRole();
+            const title = document.getElementById('returnModalTitle');
+            const submitLabel = document.getElementById('returnSubmitLabel');
+            const note = document.getElementById('returnDestinationNote');
+
+            if (restricted) {
+                sel.innerHTML = '<option value="maintenance">🛠️ Mantenimiento / Taller Técnico (Revisión / Formateo)</option>';
+                sel.value = 'maintenance';
+                if (title) title.innerText = 'Reingreso a Mantenimiento';
+                if (submitLabel) submitLabel.innerText = 'Confirmar Reingreso a Mantenimiento';
+                if (note) { note.classList.remove('hidden'); note.style.display = 'block'; }
+            } else {
+                sel.innerHTML = '<option value="warehouse">🏢 Depósito Central (Equipo Operativo / Disponible)</option>' +
+                    '<option value="maintenance">🛠️ Mantenimiento / Taller Técnico (Equipo con Falla / Revisión)</option>';
+                sel.value = 'warehouse';
+                if (title) title.innerText = 'Verificación de Reingreso a Depósito';
+                if (submitLabel) submitLabel.innerText = 'Confirmar Reingreso';
+                if (note) { note.classList.add('hidden'); note.style.display = 'none'; }
+            }
+        }
+
         function toggleReturnDestinationFields() {
             const dest = document.getElementById('returnDestinationSelect')?.value || 'warehouse';
             const maintBox = document.getElementById('returnMaintFields');
@@ -7906,8 +8021,7 @@ service cloud.firestore {
             document.getElementById('returnEquipAgency').innerText = item.agency;
             document.getElementById('returnEquipHolder').innerText = item.receptor !== '-' ? `${item.receptor} (Dueño: ${item.owner})` : item.owner;
 
-            const destSel = document.getElementById('returnDestinationSelect');
-            if (destSel) destSel.value = 'warehouse';
+            applyReturnDestinationRules();
             const workshopInput = document.getElementById('returnMaintWorkshop');
             if (workshopInput) workshopInput.value = 'Taller Central';
             toggleReturnDestinationFields();
@@ -7947,7 +8061,9 @@ service cloud.firestore {
                 return;
             }
 
-            const destination = document.getElementById('returnDestinationSelect')?.value || 'warehouse';
+            const destination = isOfficeEntryRole()
+                ? 'maintenance'
+                : (document.getElementById('returnDestinationSelect')?.value || 'warehouse');
             const workshop = (document.getElementById('returnMaintWorkshop')?.value || 'Taller Central').trim() || 'Taller Central';
 
             const personName = document.getElementById('returnPersonName').value.trim();
@@ -11967,6 +12083,7 @@ service cloud.firestore {
       decorarInventario(ctx);
       decorarAgencias(ctx);
       actualizarBotones();
+      if (typeof root.renderActiveFiltersBanner === 'function') root.renderActiveFiltersBanner();
     } catch (e) { console.warn('[Atenas] No se pudo pintar el semáforo:', e); }
   }
 
@@ -12461,7 +12578,9 @@ service cloud.firestore {
 
   root.AtenasEstatus = {
     version: '1.0', abrir: abrirModal, refrescar: refrescar, ingestarFilas: ingestarFilas,
-    evaluar: function (nombre) { return contexto().evaluar(nombre); }, resumen: resumen, core: core
+    evaluar: function (nombre) { return contexto().evaluar(nombre); }, resumen: resumen, core: core,
+    getSoloRojo: function () { return !!state.soloRojo; },
+    setSoloRojo: function (v) { state.soloRojo = !!v; decorar(); }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
