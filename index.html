@@ -242,11 +242,22 @@
 .max-w-\[140px\]{max-width:140px}
 .max-w-\[160px\]{max-width:160px}
 @media (min-width:640px){.sm\:gap-4{gap:1rem}}
+body.app-locked{background:#020617!important;overflow:hidden!important}
+body.app-locked header,body.app-locked main{display:none!important}
+.animate-spin,.ga-spin{animation:gaSpin .85s linear infinite}
+@keyframes gaSpin{to{transform:rotate(360deg)}}
+.ga-skel{display:inline-block;height:12px;border-radius:6px;background:linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%);background-size:200% 100%;animation:gaShimmer 1.2s ease-in-out infinite}
+@keyframes gaShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.disabled\:opacity-60:disabled{opacity:.6}
+.disabled\:cursor-wait:disabled{cursor:wait}
 </style>
     <!-- LZ-String 1.5.0 (MIT): compresión integrada para trasladar la app sin dependencias locales. -->
     <script id="localHistoryCompression">var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});</script>
 </head>
 <body class="h-full flex flex-col font-sans text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+    <script>
+        try { if (sessionStorage.getItem('lotto_auth') !== 'true') document.body.classList.add('app-locked'); } catch (e) {}
+    </script>
 
     <!-- TOAST NOTIFICATIONS CONTAINER (ADAPTADO A SMARTPHONES ANDROID) -->
     <div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 z-50 flex flex-col space-y-2 max-w-full sm:max-w-sm pointer-events-none no-print"></div>
@@ -619,6 +630,7 @@
                 <i class="fa-solid fa-box-open text-4xl sm:text-5xl mb-3 text-slate-300"></i>
                 <p class="text-xs sm:text-sm font-medium">No se encontraron equipos registrados con los criterios seleccionados.</p>
             </div>
+            <div id="inventoryPagination" class="px-3.5 py-2.5 border-t border-slate-200 bg-slate-50/80 hidden"></div>
         </div>
 
         <!-- VIEW 2: AGENCIES CATALOG TABLE RESPONSIVA -->
@@ -651,13 +663,13 @@
                 <div class="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto flex-1">
                     <div class="relative w-full sm:w-80">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
-                        <input type="text" id="agencySearchInput" oninput="renderAgenciesTable()" placeholder="Buscar por número/código (ej: 4941, AG-101) o nombre..." class="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white">
-                        <button onclick="document.getElementById('agencySearchInput').value=''; renderAgenciesTable();" title="Limpiar búsqueda" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs">
+                        <input type="text" id="agencySearchInput" oninput="applyAgenciesFilter()" placeholder="Buscar por número/código (ej: 4941, AG-101) o nombre..." class="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white">
+                        <button onclick="clearAgencySearch()" title="Limpiar búsqueda" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
                     <div class="w-full sm:w-60">
-                        <select id="agencyReceptorFilter" onchange="renderAgenciesTable()" class="w-full py-1.5 px-3 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white font-medium text-slate-700">
+                        <select id="agencyReceptorFilter" onchange="applyAgenciesFilter()" class="w-full py-1.5 px-3 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white font-medium text-slate-700">
                             <!-- Populated dynamically -->
                         </select>
                     </div>
@@ -689,6 +701,7 @@
                 <i class="fa-solid fa-store-slash text-4xl mb-2 text-slate-300"></i>
                 <p class="text-xs sm:text-sm font-medium">No se encontraron agencias que coincidan con la búsqueda (Código, Nombre, Receptor o Zona).</p>
             </div>
+            <div id="agenciesPagination" class="px-3.5 py-2.5 border-t border-slate-200 bg-slate-50/80 hidden"></div>
         </div>
 
         <!-- VIEW 3: MOVEMENTS LOG TABLE RESPONSIVA -->
@@ -701,18 +714,18 @@
                 <div class="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
                     <div class="relative w-full sm:w-64">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
-                        <input type="text" id="movementSearchInput" oninput="renderMovementsTable()" placeholder="Buscar en historial..." class="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white">
-                        <button onclick="document.getElementById('movementSearchInput').value=''; renderMovementsTable();" title="Limpiar búsqueda" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs">
+                        <input type="text" id="movementSearchInput" oninput="handleMovementsFilterTrigger()" placeholder="Buscar en historial..." class="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white">
+                        <button onclick="clearMovementSearch()" title="Limpiar búsqueda" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
                     <div class="w-full sm:w-48">
-                        <select id="movementReceptorFilter" onchange="renderMovementsTable()" class="w-full py-1.5 px-3 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white font-medium text-slate-700">
+                        <select id="movementReceptorFilter" onchange="handleMovementsFilterTrigger()" class="w-full py-1.5 px-3 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white font-medium text-slate-700">
                             <!-- Populated dynamically -->
                         </select>
                     </div>
                     <div class="w-full sm:w-48">
-                        <select id="movementUserFilter" onchange="renderMovementsTable()" class="w-full py-1.5 px-3 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white font-medium text-slate-700">
+                        <select id="movementUserFilter" onchange="handleMovementsFilterTrigger()" class="w-full py-1.5 px-3 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white font-medium text-slate-700">
                             <option value="">Todos los Usuarios</option>
                         </select>
                     </div>
@@ -721,6 +734,7 @@
                     </span>
                 </div>
             </div>
+            <div id="movementsHistoryBanner" style="display:none;background:#eff6ff;border-bottom:1px solid #bfdbfe;padding:8px 14px;"></div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs sm:text-sm text-slate-600 min-w-[700px]">
                     <thead class="bg-slate-100 border-b border-slate-200 text-xs text-slate-500 uppercase font-semibold">
@@ -745,6 +759,7 @@
                 <i class="fa-solid fa-clock-rotate-left text-3xl sm:text-4xl mb-2 text-slate-300"></i>
                 <p class="text-xs sm:text-sm">Aún no existen registros de movimientos o despachos en el sistema.</p>
             </div>
+            <div id="movementsPagination" class="px-3.5 py-2.5 border-t border-slate-200 bg-slate-50/80 hidden"></div>
         </div>
 
         <!-- VIEW 4: MAINTENANCE LOG TABLE RESPONSIVA -->
@@ -760,8 +775,8 @@
                 <div class="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
                     <div class="relative w-full sm:w-64">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
-                        <input type="text" id="maintSearchInput" oninput="renderMaintenanceTable()" placeholder="Buscar equipo, serial o falla..." class="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:outline-none bg-white">
-                        <button type="button" onclick="document.getElementById('maintSearchInput').value=''; renderMaintenanceTable();" title="Limpiar búsqueda" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs">
+                        <input type="text" id="maintSearchInput" oninput="applyMaintenanceFilter()" placeholder="Buscar equipo, serial o falla..." class="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:outline-none bg-white">
+                        <button type="button" onclick="document.getElementById('maintSearchInput').value=''; applyMaintenanceFilter();" title="Limpiar búsqueda" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
@@ -792,6 +807,7 @@
                 <i class="fa-solid fa-circle-check text-3xl sm:text-4xl mb-2 text-emerald-400"></i>
                 <p class="text-xs sm:text-sm font-medium">¡No hay equipos en taller técnico en este momento!</p>
             </div>
+            <div id="maintenancePagination" class="px-3.5 py-2.5 border-t border-slate-200 bg-slate-50/80 hidden"></div>
         </div>
     </main>
 
@@ -2445,9 +2461,9 @@
 
                 <div class="pt-2 flex items-center justify-end space-x-2">
                     <button type="button" id="loginCancelBtn" onclick="closeModal('loginModal')" class="px-3 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition hidden">Cancelar</button>
-                    <button type="submit" class="w-full px-5 py-2.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow transition flex items-center justify-center space-x-1.5">
-                        <i class="fa-solid fa-key"></i>
-                        <span>Iniciar Sesión</span>
+                    <button type="submit" id="loginSubmitBtn" class="w-full px-5 py-2.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow transition flex items-center justify-center space-x-1.5 disabled:opacity-60 disabled:cursor-wait">
+                        <i id="loginSubmitIcon" class="fa-solid fa-key"></i>
+                        <span id="loginSubmitLabel">Iniciar Sesión</span>
                     </button>
                 </div>
             </form>
@@ -2646,7 +2662,7 @@ service cloud.firestore {
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
-        import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, runTransaction, doc, setDoc, onSnapshot, getDoc, collection } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js";
+        import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, runTransaction, doc, setDoc, onSnapshot, getDoc, getDocs, collection, query, where, orderBy, limit, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCS3u8jM4RvrFccqfOWM0KyPDBm57bgCUA",
@@ -2675,7 +2691,13 @@ service cloud.firestore {
         window.runTransaction = runTransaction;
         window.getDoc = getDoc;
         window.onSnapshot = onSnapshot;
+        window.getDocs = getDocs;
         window.collection = collection;
+        window.query = query;
+        window.where = where;
+        window.orderBy = orderBy;
+        window.limit = limit;
+        window.getCountFromServer = getCountFromServer;
         window.firebaseInitialized = true;
         
         // Trigger a custom event when Firebase is ready
@@ -3194,60 +3216,201 @@ service cloud.firestore {
 
         // Data arrays initialized with persistent local storage / official seeds
                 // ==========================================
-        // PAGINATION SYSTEM (PERFORMANCE FIX)
+        // INDEXEDDB SMART CACHE (NO BLOQUEA EL HILO PRINCIPAL)
+        // ==========================================
+        const LottoCacheDB = (function () {
+            const DB_NAME = 'lotto_andino_cache_v1';
+            const STORE_NAME = 'kv';
+            let dbPromise = null;
+
+            function openDB() {
+                if (dbPromise) return dbPromise;
+                if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+                dbPromise = new Promise((resolve) => {
+                    try {
+                        const req = indexedDB.open(DB_NAME, 1);
+                        req.onupgradeneeded = () => {
+                            const d = req.result;
+                            if (!d.objectStoreNames.contains(STORE_NAME)) d.createObjectStore(STORE_NAME);
+                        };
+                        req.onsuccess = () => resolve(req.result);
+                        req.onerror = () => resolve(null);
+                        req.onblocked = () => resolve(null);
+                    } catch (e) {
+                        resolve(null);
+                    }
+                });
+                return dbPromise;
+            }
+
+            async function get(key) {
+                const d = await openDB();
+                if (!d) return null;
+                return new Promise((resolve) => {
+                    try {
+                        const tx = d.transaction(STORE_NAME, 'readonly');
+                        const req = tx.objectStore(STORE_NAME).get(key);
+                        req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+                        req.onerror = () => resolve(null);
+                    } catch (e) { resolve(null); }
+                });
+            }
+
+            async function getMany(keys) {
+                const d = await openDB();
+                const out = {};
+                if (!d) return out;
+                return new Promise((resolve) => {
+                    try {
+                        const tx = d.transaction(STORE_NAME, 'readonly');
+                        const store = tx.objectStore(STORE_NAME);
+                        let left = keys.length;
+                        if (left === 0) { resolve(out); return; }
+                        keys.forEach(k => {
+                            const req = store.get(k);
+                            req.onsuccess = () => { out[k] = req.result !== undefined ? req.result : null; if (--left === 0) resolve(out); };
+                            req.onerror = () => { out[k] = null; if (--left === 0) resolve(out); };
+                        });
+                    } catch (e) { resolve(out); }
+                });
+            }
+
+            async function set(key, value) {
+                const d = await openDB();
+                if (!d) return false;
+                return new Promise((resolve) => {
+                    try {
+                        const tx = d.transaction(STORE_NAME, 'readwrite');
+                        tx.objectStore(STORE_NAME).put(value, key);
+                        tx.oncomplete = () => resolve(true);
+                        tx.onerror = () => resolve(false);
+                    } catch (e) { resolve(false); }
+                });
+            }
+
+            return { get, getMany, set };
+        })();
+
+        // ==========================================
+        // PAGINATION SYSTEM (25 / 50 / 100 / 200 / TODOS)
         // ==========================================
         const pagination = {
-            inventory: { currentPage: 1, pageSize: 25 },
-            agencies: { currentPage: 1, pageSize: 25 },
-            movements: { currentPage: 1, pageSize: 25 },
-            maintenance: { currentPage: 1, pageSize: 25 }
+            inventory:   { currentPage: 1, pageSize: 25, options: [25, 50, 100, 200] },
+            agencies:    { currentPage: 1, pageSize: 25, options: [25, 50, 100, 200] },
+            movements:   { currentPage: 1, pageSize: 25, options: [25, 50, 100, 200, 'all'] },
+            maintenance: { currentPage: 1, pageSize: 25, options: [25, 50, 100, 200] }
         };
+
+        function getPaginationSlice(totalItems, viewName) {
+            const state = pagination[viewName];
+            const isAll = state.pageSize === 'all';
+            const pageSize = isAll ? Math.max(1, totalItems) : (Number(state.pageSize) || 25);
+            const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+            if (state.currentPage > totalPages) state.currentPage = totalPages;
+            if (state.currentPage < 1) state.currentPage = 1;
+            const start = isAll ? 0 : (state.currentPage - 1) * pageSize;
+            const end = isAll ? totalItems : Math.min(start + pageSize, totalItems);
+            return { start, end, pageSize, totalPages, currentPage: state.currentPage, isAll };
+        }
 
         function renderPaginationControls(totalItems, viewName, renderCallbackName) {
             const container = document.getElementById(viewName + 'Pagination');
             if (!container) return;
-            const state = pagination[viewName];
-            const totalPages = Math.ceil(totalItems / state.pageSize);
-            if (totalPages <= 1) {
+            if (totalItems === 0) {
                 container.innerHTML = '';
                 container.classList.add('hidden');
                 return;
             }
+            const state = pagination[viewName];
+            const slice = getPaginationSlice(totalItems, viewName);
+            const opts = state.options || [25, 50];
+            const sizeOptsHtml = opts.map(opt => {
+                const selected = String(state.pageSize) === String(opt) ? 'selected' : '';
+                const label = opt === 'all' ? 'Todos' : opt;
+                return `<option value="${opt}" ${selected}>${label}</option>`;
+            }).join('');
+
+            let pageOptsHtml = '';
+            const maxDropPages = 250;
+            if (slice.totalPages <= maxDropPages) {
+                for (let p = 1; p <= slice.totalPages; p++) {
+                    pageOptsHtml += `<option value="${p}" ${p === slice.currentPage ? 'selected' : ''}>Pág. ${p} / ${slice.totalPages}</option>`;
+                }
+            } else {
+                const step = Math.ceil(slice.totalPages / 100);
+                const pageSet = new Set([1, slice.currentPage, slice.totalPages]);
+                for (let p = 1; p <= slice.totalPages; p += step) pageSet.add(p);
+                Array.from(pageSet).sort((a, b) => a - b).forEach(p => {
+                    pageOptsHtml += `<option value="${p}" ${p === slice.currentPage ? 'selected' : ''}>Pág. ${p} / ${slice.totalPages}</option>`;
+                });
+            }
+
             container.classList.remove('hidden');
-            let html = `<div class="flex flex-1 justify-between sm:hidden">
-                    <button onclick="changePage('${viewName}', -1, '${renderCallbackName}')" ${state.currentPage === 1 ? 'disabled' : ''} class="relative inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed">Anterior</button>
-                    <button onclick="changePage('${viewName}', 1, '${renderCallbackName}')" ${state.currentPage === totalPages ? 'disabled' : ''} class="relative ml-3 inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed">Siguiente</button>
-                </div>
-                <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
-                    <div>
-                        <p class="text-xs sm:text-sm text-slate-700">
-                            Mostrando <span class="font-medium">${((state.currentPage - 1) * state.pageSize) + 1}</span> a <span class="font-medium">${Math.min(state.currentPage * state.pageSize, totalItems)}</span> de <span class="font-medium">${totalItems}</span>
-                        </p>
+            container.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                        <span>Mostrando <strong class="text-slate-900">${slice.start + 1}</strong>–<strong class="text-slate-900">${slice.end}</strong> de <strong class="text-slate-900">${totalItems}</strong></span>
+                        <label class="inline-flex items-center gap-1.5 ml-1 text-slate-600">
+                            <span>Mostrar:</span>
+                            <select class="no-custom-select py-1 px-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" onchange="changePageSize('${viewName}', this.value, '${renderCallbackName}')">
+                                ${sizeOptsHtml}
+                            </select>
+                        </label>
                     </div>
-                    <div>
-                        <nav class="isolate inline-flex -space-x-px rounded-md shadow-sm" aria-label="Pagination">
-                            <button onclick="changePage('${viewName}', -1, '${renderCallbackName}')" ${state.currentPage === 1 ? 'disabled' : ''} class="relative inline-flex items-center rounded-l-md px-2 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 disabled:opacity-50 disabled:cursor-not-allowed">
-                                <i class="fa-solid fa-chevron-left text-xs"></i>
-                            </button>
-                            <span class="relative inline-flex items-center px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-300">
-                                Pág. ${state.currentPage} / ${totalPages}
-                            </span>
-                            <button onclick="changePage('${viewName}', 1, '${renderCallbackName}')" ${state.currentPage === totalPages ? 'disabled' : ''} class="relative inline-flex items-center rounded-r-md px-2 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 disabled:opacity-50 disabled:cursor-not-allowed">
-                                <i class="fa-solid fa-chevron-right text-xs"></i>
-                            </button>
-                        </nav>
-                    </div>
+                    ${slice.totalPages > 1 ? `
+                    <div class="flex items-center justify-between sm:justify-end gap-1.5">
+                        <button type="button" onclick="changePage('${viewName}', -1, '${renderCallbackName}')" ${slice.currentPage <= 1 ? 'disabled' : ''} class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-chevron-left text-[10px] mr-1"></i>Anterior
+                        </button>
+                        <select aria-label="Seleccionar página" class="no-custom-select py-1 px-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" onchange="goToPage('${viewName}', this.value, '${renderCallbackName}')">
+                            ${pageOptsHtml}
+                        </select>
+                        <button type="button" onclick="changePage('${viewName}', 1, '${renderCallbackName}')" ${slice.currentPage >= slice.totalPages ? 'disabled' : ''} class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Siguiente<i class="fa-solid fa-chevron-right text-[10px] ml-1"></i>
+                        </button>
+                    </div>` : ''}
                 </div>`;
-            container.innerHTML = html;
+        }
+
+        function _invokeRenderCallback(renderCallback) {
+            if (typeof renderCallback === 'string' && typeof window[renderCallback] === 'function') window[renderCallback]();
+            else if (typeof renderCallback === 'function') renderCallback();
         }
 
         function changePage(viewName, delta, renderCallback) {
-            pagination[viewName].currentPage += delta;
-            if (typeof renderCallback === 'string') {
-                window[renderCallback]();
-            } else {
-                renderCallback();
+            pagination[viewName].currentPage = Math.max(1, (pagination[viewName].currentPage || 1) + delta);
+            if (viewName === 'movements' && typeof maybeExpandMovementsForPagination === 'function') maybeExpandMovementsForPagination();
+            _invokeRenderCallback(renderCallback);
+        }
+
+        function goToPage(viewName, pageNum, renderCallback) {
+            pagination[viewName].currentPage = Math.max(1, parseInt(pageNum, 10) || 1);
+            if (viewName === 'movements' && typeof maybeExpandMovementsForPagination === 'function') maybeExpandMovementsForPagination();
+            _invokeRenderCallback(renderCallback);
+        }
+
+        function changePageSize(viewName, sizeVal, renderCallback) {
+            pagination[viewName].pageSize = sizeVal === 'all' ? 'all' : (parseInt(sizeVal, 10) || 25);
+            pagination[viewName].currentPage = 1;
+            if (viewName === 'movements' && (sizeVal === 'all' || Number(sizeVal) > 50) && typeof ensureFullMovementsLoaded === 'function' && _movementsMode !== 'full') {
+                ensureFullMovementsLoaded({ quietToast: true });
             }
+            _invokeRenderCallback(renderCallback);
+        }
+
+        function renderTableSkeleton(tbodyId, cols, rows = 6) {
+            const tbody = document.getElementById(tbodyId);
+            if (!tbody) return;
+            let html = '';
+            for (let r = 0; r < rows; r++) {
+                html += '<tr data-skeleton="1" class="border-b border-slate-100">';
+                for (let c = 0; c < cols; c++) {
+                    const w = c === 0 ? '70%' : (c === cols - 1 ? '55%' : '80%');
+                    html += `<td class="px-3.5 py-3"><span class="ga-skel" style="width:${w};"></span></td>`;
+                }
+                html += '</tr>';
+            }
+            tbody.innerHTML = html;
         }
 
         let inventory = [];
@@ -3813,82 +3976,175 @@ service cloud.firestore {
             return Array.from(map.values());
         }
 
-        function initializeLocalData() {
+        // ==========================================
+        // ESTADO DE CARGA DIFERIDA & SINCRONIZACIÓN
+        // ==========================================
+        let _invInitialDone = false;
+        let _agenciesLoaded = false;
+        let _agenciesPromise = null;
+        let _movementsMode = 'none'; // 'none' | 'recent50' | 'full'
+        let _movementsLoaded = false;
+        let _movementsInitialPromise = null;
+        let _movementsFullPromise = null;
+        let _movementsMaxDate = '';
+        let _serverMovCount = null;
+        let _maintLoaded = false;
+        let _maintPromise = null;
+        let _usersFetchPromise = null;
+        let _listeners = { inv: false, ag: false, movRecent: false, maint: false, settings: false, users: false, delItems: false, delAgencies: false };
+        let _agencyVersion = 0;
+        let _movVersion = 0;
+        let _lastMovSigSeen = '';
+        let _lastInvSigSeen = '';
+        let _lastMaintSigSeen = '';
+
+        function initDeletedFromLocalFast() {
             try {
-                // Cargar primero movimientos para tener historial de eliminaciones
-                const localMov = readStoredMovements();
-                movements = mergeItemLists(initialMovements, localMov, m => (m && m.id) ? m.id : ('MOV_' + (m ? m.date : '') + '_' + Math.random()));
-                movements.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+                const ds = JSON.parse(localStorage.getItem('lotto_deleted_serials') || '[]');
+                if (Array.isArray(ds)) ds.forEach(x => { if (x && String(x).trim() !== '-') deletedEquipmentSerials.add(String(x).trim().toUpperCase()); });
+                const di = JSON.parse(localStorage.getItem('lotto_deleted_ids') || '[]');
+                if (Array.isArray(di)) di.forEach(x => { if (x) deletedEquipmentIds.add(String(x)); });
+                const dac = JSON.parse(localStorage.getItem('lotto_deleted_agency_codes') || '[]');
+                const dan = JSON.parse(localStorage.getItem('lotto_deleted_agency_names') || '[]');
+                const dai = JSON.parse(localStorage.getItem('lotto_deleted_agency_ids') || '[]');
+                if (Array.isArray(dac)) deletedAgencyCodes = new Set(dac);
+                if (Array.isArray(dan)) deletedAgencyNames = new Set(dan);
+                if (Array.isArray(dai)) deletedAgencyIds = new Set(dai);
+            } catch (e) {}
+        }
 
-                // Inicializar tracking de equipos Y agencias eliminados
-                initDeletedEquipmentTracking();
-                initDeletedAgenciesTracking();
+        function getMaxMovDate(list) {
+            let maxD = '';
+            (list || []).forEach(m => { if (m && m.date && String(m.date) > maxD) maxD = String(m.date); });
+            return maxD;
+        }
 
-                const localInv = JSON.parse(localStorage.getItem('lotto_inventory_v2'));
-                inventory = mergeItemLists(initialInventory, localInv, i => (i && i.serial && i.serial.trim()) ? i.serial.trim().toUpperCase() : ('ID_' + (i ? i.id : Math.random())));
-                inventory.forEach(i => { if (i && i.status) i.status = normalizeItemStatus(i.status); });
-                inventory = inventory.filter(i => !isEquipmentDeleted(i.serial, i.id));
+        function sortMovementsAsc(list) {
+            list.sort((a, b) => {
+                const da = a && a.date ? String(a.date) : '';
+                const db = b && b.date ? String(b.date) : '';
+                return da < db ? -1 : (da > db ? 1 : 0);
+            });
+        }
 
-                const localAg = JSON.parse(localStorage.getItem('lotto_agencies_v2'));
-                agencies = mergeItemLists(initialAgencies, localAg, a => agKey(a));
-                agencies = agencies.filter(a => !isAgencyDeleted(a.id, a.code, a.name));
+        function mergeMovementsInPlace(incoming) {
+            if (!Array.isArray(incoming) || incoming.length === 0) return false;
+            const movMap = new Map();
+            movements.forEach(m => { if (m && m.id) movMap.set(m.id, m); });
+            let changed = false;
+            incoming.forEach(m => {
+                if (!m || !m.id) return;
+                const prev = movMap.get(m.id);
+                if (!prev || prev.date !== m.date || prev.agency !== m.agency || prev.obs !== m.obs) changed = true;
+                movMap.set(m.id, m);
+            });
+            if (!changed && movMap.size === movements.length) return false;
+            movements = Array.from(movMap.values());
+            sortMovementsAsc(movements);
+            _movementsMaxDate = getMaxMovDate(movements);
+            _movVersion++;
+            return true;
+        }
 
-                const localMaint = JSON.parse(localStorage.getItem('lotto_maintenance_v2'));
-                maintenanceLog = mergeItemLists(initialMaintenance, localMaint, m => (m && m.id) ? m.id : ('MNT_' + (m && m.equipSerial ? m.equipSerial : Math.random())));
+        async function hydrateCacheFromIDB() {
+            initDeletedFromLocalFast();
+            const cached = await LottoCacheDB.getMany(['inventory', 'agencies', 'movements', 'maintenance', 'deleted_items', 'deleted_agencies']);
 
-                // Auto-recover any equipment that exists in movements but missing in inventory
-                autoRecoverMissingEquipmentsFromMovements();
-                reconcileInventoryWithMovements();
-                inventory = inventory.filter(i => !isEquipmentDeleted(i.serial, i.id));
+            if (cached.deleted_items) {
+                (cached.deleted_items.serials || []).forEach(x => { if (x && String(x).trim() !== '-') deletedEquipmentSerials.add(String(x).trim().toUpperCase()); });
+                (cached.deleted_items.ids || []).forEach(x => { if (x) deletedEquipmentIds.add(String(x)); });
+            }
+            if (cached.deleted_agencies) {
+                (cached.deleted_agencies.codes || []).forEach(x => deletedAgencyCodes.add(String(x).trim().toUpperCase()));
+                (cached.deleted_agencies.names || []).forEach(x => deletedAgencyNames.add(String(x).trim().toUpperCase()));
+                (cached.deleted_agencies.ids || []).forEach(x => deletedAgencyIds.add(String(x).trim().toUpperCase()));
+            }
 
-                // Auto-recover any agency that exists in movements but missing in agencies catalog
-                autoRecoverMissingAgenciesFromMovements();
-                agencies = agencies.filter(a => !isAgencyDeleted(a.id, a.code, a.name));
-
-                // DEDUPLICATE INVENTORY TO FIX SLOWNESS AND SYNC
+            let invArr = cached.inventory && Array.isArray(cached.inventory.list) ? cached.inventory.list : null;
+            if (!invArr || localStorage.getItem('lotto_pending_inventory_sync') === 'true') {
+                try {
+                    const legacyInv = JSON.parse(localStorage.getItem('lotto_inventory_v2'));
+                    if (Array.isArray(legacyInv) && legacyInv.length && (!invArr || localStorage.getItem('lotto_pending_inventory_sync') === 'true')) {
+                        invArr = legacyInv;
+                        LottoCacheDB.set('inventory', { list: invArr, updatedAt: Date.now() });
+                    }
+                } catch (e) {}
+            }
+            if (Array.isArray(invArr)) {
                 const uniqueInv = new Map();
-                inventory.forEach(item => {
+                invArr.forEach(item => {
+                    if (!item || isEquipmentDeleted(item.serial, item.id)) return;
+                    if (item.status) item.status = normalizeItemStatus(item.status);
                     const key = (item.serial && item.serial.trim()) ? 'SER_' + item.serial.trim().toUpperCase() : 'ID_' + item.id;
                     uniqueInv.set(key, item);
                 });
                 inventory = Array.from(uniqueInv.values());
+                lastSavedInventory = JSON.stringify(inventory);
+                _invInitialDone = inventory.length > 0;
+            }
 
-                // DEDUPLICATE AGENCIES
-                agencies = normalizeAgencies(agencies);
+            let agArr = cached.agencies && Array.isArray(cached.agencies.list) ? cached.agencies.list : null;
+            if (!agArr || localStorage.getItem('lotto_pending_agencies_sync') === 'true') {
+                try {
+                    const legacyAg = JSON.parse(localStorage.getItem('lotto_agencies_v2'));
+                    if (Array.isArray(legacyAg) && legacyAg.length) {
+                        agArr = legacyAg;
+                        LottoCacheDB.set('agencies', { list: agArr, updatedAt: Date.now() });
+                    }
+                } catch (e) {}
+            }
+            if (Array.isArray(agArr)) {
+                agencies = normalizeAgencies(agArr).filter(a => !isAgencyDeleted(a.id, a.code, a.name));
+                if (localStorage.getItem('lotto_pending_agencies_sync') === 'true') {
+                    lastSavedAgencies = localStorage.getItem('lotto_agencies_baseline_v1') || '[]';
+                    captureAgencyChanges();
+                } else {
+                    lastSavedAgencies = JSON.stringify(agencies);
+                }
+                agencies = applyAgencyChanges(agencies, agencyPendingChanges);
+                _agencyVersion++;
+                _agenciesLoaded = agencies.length > 0;
+            }
 
-                localStorage.setItem('lotto_inventory_v2', JSON.stringify(inventory));
-                localStorage.setItem('lotto_agencies_v2', JSON.stringify(agencies));
-                safeSetLocalStorage('lotto_movements_v2', JSON.stringify(movements));
-                localStorage.setItem('lotto_maintenance_v2', JSON.stringify(maintenanceLog));
-            } catch (err) {
-                console.error("Error cargando datos locales:", err);
-                initDeletedEquipmentTracking();
-                initDeletedAgenciesTracking();
-                inventory = [...initialInventory].filter(i => !isEquipmentDeleted(i.serial, i.id));
-                inventory.forEach(i => { if (i && i.status) i.status = normalizeItemStatus(i.status); });
-                agencies = [...initialAgencies].filter(a => !isAgencyDeleted(a.id, a.code, a.name));
-                movements = [...initialMovements];
-                maintenanceLog = [...initialMaintenance];
-                autoRecoverMissingEquipmentsFromMovements();
-                reconcileInventoryWithMovements();
-                inventory = inventory.filter(i => !isEquipmentDeleted(i.serial, i.id));
-                autoRecoverMissingAgenciesFromMovements();
-                agencies = agencies.filter(a => !isAgencyDeleted(a.id, a.code, a.name));
+            let maintArr = cached.maintenance && Array.isArray(cached.maintenance.list) ? cached.maintenance.list : null;
+            if (!maintArr || localStorage.getItem('lotto_pending_maintenance_sync') === 'true') {
+                try {
+                    const legacyMaint = JSON.parse(localStorage.getItem('lotto_maintenance_v2'));
+                    if (Array.isArray(legacyMaint) && legacyMaint.length) {
+                        maintArr = legacyMaint;
+                        LottoCacheDB.set('maintenance', { list: maintArr, updatedAt: Date.now() });
+                    }
+                } catch (e) {}
+            }
+            if (Array.isArray(maintArr)) {
+                maintenanceLog = maintArr;
+                lastSavedMaintenance = JSON.stringify(maintenanceLog);
+                _maintLoaded = maintenanceLog.length > 0;
+            }
+
+            if (cached.movements && Array.isArray(cached.movements.list) && cached.movements.list.length > 0) {
+                movements = cached.movements.list;
+                sortMovementsAsc(movements);
+                _movementsMode = cached.movements.mode || (movements.length > 60 ? 'full' : 'recent50');
+                _movementsMaxDate = cached.movements.maxDate || getMaxMovDate(movements);
+                _movementsLoaded = true;
+                _movVersion++;
+            } else {
+                // Migración única de caché previo si aún no estaba en IndexedDB
+                try {
+                    const legacyMov = readStoredMovements();
+                    if (Array.isArray(legacyMov) && legacyMov.length > 0) {
+                        movements = legacyMov;
+                        sortMovementsAsc(movements);
+                        _movementsMode = movements.length > 60 ? 'full' : 'recent50';
+                        _movementsMaxDate = getMaxMovDate(movements);
+                        _movementsLoaded = true;
+                        _movVersion++;
+                        LottoCacheDB.set('movements', { list: movements, mode: _movementsMode, maxDate: _movementsMaxDate, updatedAt: Date.now() });
+                    }
+                } catch (e) {}
             }
         }
-        initializeLocalData();
-
-        // Initial synchronization snapshots
-        lastSavedInventory = JSON.stringify(inventory);
-        lastSavedAgencies = JSON.stringify(agencies);
-        if (localStorage.getItem('lotto_pending_agencies_sync') === 'true') {
-            lastSavedAgencies = localStorage.getItem('lotto_agencies_baseline_v1') || '[]';
-            captureAgencyChanges();
-        }
-        agencies = applyAgencyChanges(agencies, agencyPendingChanges);
-        lastSavedMovements = JSON.stringify(movements);
-        lastSavedMaintenance = JSON.stringify(maintenanceLog);
-        lastSavedSettings = "";
 
         function updateCloudStatusUI(status) {
             const badge = document.getElementById('cloudStatusBadge');
@@ -3941,299 +4197,522 @@ service cloud.firestore {
         }
 
 
-                function loadDataFromFirestore() {
-            showToast('Conectando a la nube...', 'info');
-            
-            // 1. Escuchar Inventario con Smart Merge (Solo lectura y recepción segura, sin bucles de escritura)
-            window.onSnapshot(window.doc(window.db, "lotto_data", "inventory"), (docSnap) => {
-                updateCloudStatusUI('connected');
-                console.log('[CloudSync] 📥 onSnapshot INVENTARIO recibido — exists:', docSnap.exists(), '| items:', docSnap.exists() ? (docSnap.data().list || []).length : 0);
-                if (docSnap.exists()) {
-                    const cloudList = docSnap.data().list || [];
-                    cloudList.forEach(i => { if (i && i.status) i.status = normalizeItemStatus(i.status); });
-
-                    // Smart Merge: Index por serial en mayúsculas o ID único (excluyendo eliminados)
-                    const invMap = new Map();
-                    cloudList.forEach(item => {
-                        if (!item || isEquipmentDeleted(item.serial, item.id)) return;
-                        const key = (item.serial && item.serial.trim()) ? item.serial.trim().toUpperCase() : ('ID_' + item.id);
-                        invMap.set(key, item);
-                    });
-
-                    // Preservar equipos que se hayan registrado localmente mientras estaba offline
-                    const hasPendingSync = localStorage.getItem('lotto_pending_inventory_sync') === 'true';
-                    let localOnlyItemsFound = false;
-                    inventory.forEach(localItem => {
-                        if (!localItem || isEquipmentDeleted(localItem.serial, localItem.id)) return;
-                        const key = (localItem.serial && localItem.serial.trim()) ? localItem.serial.trim().toUpperCase() : ('ID_' + localItem.id);
-                        if (!invMap.has(key) || hasPendingSync) {
-                            invMap.set(key, localItem);
-                            localOnlyItemsFound = true;
-                        }
-                    });
-                    if (localOnlyItemsFound && !localStorage.getItem('lotto_pending_inventory_sync')) {
-                        localStorage.setItem('lotto_pending_inventory_sync', 'true');
-                    }
-
-                    inventory = Array.from(invMap.values()).filter(i => !isEquipmentDeleted(i.serial, i.id));
-
-                    // Auto-recuperación desde movimientos de auditoría si falta algún equipo
-                    autoRecoverMissingEquipmentsFromMovements();
-                    const recSnapCount = reconcileInventoryWithMovements();
-                    inventory = inventory.filter(i => !isEquipmentDeleted(i.serial, i.id));
-
-                    lastSavedInventory = JSON.stringify(inventory);
-                    localStorage.setItem('lotto_inventory_v2', lastSavedInventory);
-                    scheduleRenderAll();
-                    if (recSnapCount > 0) {
-                        saveData();
-                    }
-
-                    // Reintentar si había cambios pendientes guardados localmente mientras estuvo offline
-                    if (localStorage.getItem('lotto_pending_inventory_sync') === 'true' && window.db && !docSnap.metadata.hasPendingWrites && !_pendingPushing.inv) {
-                        _pendingPushing.inv = true;
-                        window.setDoc(window.doc(window.db, "lotto_data", "inventory"), { list: inventory })
-                            .then(() => {
-                                localStorage.removeItem('lotto_pending_inventory_sync');
-                                console.log('[Sync] Inventario pendiente sincronizado exitosamente con la nube.');
-                            })
-                            .catch(err => handleFirestoreError(err, 'inventory-pending-push'))
-                            .finally(() => { _pendingPushing.inv = false; });
-                    }
+        // ---- Handlers compartidos de Nube (mismo esquema e integridad que siempre) ----
+        function applyInventorySnapshot(docSnap) {
+            updateCloudStatusUI('connected');
+            _invInitialDone = true;
+            if (!docSnap || !docSnap.exists()) {
+                if (currentTab === 'inventory') renderInventoryTable();
+                return;
+            }
+            const cloudList = docSnap.data().list || [];
+            const hasPendingSync = localStorage.getItem('lotto_pending_inventory_sync') === 'true';
+            const invMap = new Map();
+            cloudList.forEach(item => {
+                if (!item || isEquipmentDeleted(item.serial, item.id)) return;
+                if (item.status) item.status = normalizeItemStatus(item.status);
+                const key = (item.serial && item.serial.trim()) ? item.serial.trim().toUpperCase() : ('ID_' + item.id);
+                invMap.set(key, item);
+            });
+            let localOnlyItemsFound = false;
+            inventory.forEach(localItem => {
+                if (!localItem || isEquipmentDeleted(localItem.serial, localItem.id)) return;
+                const key = (localItem.serial && localItem.serial.trim()) ? localItem.serial.trim().toUpperCase() : ('ID_' + localItem.id);
+                if (!invMap.has(key) || hasPendingSync) {
+                    invMap.set(key, localItem);
+                    localOnlyItemsFound = true;
                 }
-            }, (err) => handleFirestoreError(err, 'inventory'));
+            });
+            if (localOnlyItemsFound && !localStorage.getItem('lotto_pending_inventory_sync')) {
+                localStorage.setItem('lotto_pending_inventory_sync', 'true');
+            }
 
-            // 2. Catálogo remoto + cambios locales por ID, sin reemplazar otras agencias.
-            window.onSnapshot(window.doc(window.db, "lotto_data", "agencies"), { includeMetadataChanges: true }, (docSnap) => {
-                updateCloudStatusUI('connected');
-                if (docSnap.metadata.hasPendingWrites) return;
-                const cloudAg = docSnap.exists() ? docSnap.data().list : [];
-                if (!Array.isArray(cloudAg)) return;
-                lastSavedAgencies = JSON.stringify(normalizeAgencies(cloudAg));
-                safeSetLocalStorage('lotto_agencies_baseline_v1', lastSavedAgencies);
-                agencies = applyAgencyChanges(cloudAg, agencyPendingChanges)
-                    .filter(a => !isAgencyDeleted(a.id, a.code, a.name));
-                safeSetLocalStorage('lotto_agencies_v2', JSON.stringify(agencies));
-                populateAgencyDropdowns();
-                renderAgenciesTable();
+            const nextInv = Array.from(invMap.values()).filter(i => !isEquipmentDeleted(i.serial, i.id));
+            const nextSig = JSON.stringify(nextInv);
+            if (nextSig !== _lastInvSigSeen || inventory.length === 0) {
+                inventory = nextInv;
+                _lastInvSigSeen = nextSig;
+                lastSavedInventory = nextSig;
+                LottoCacheDB.set('inventory', { list: inventory, updatedAt: Date.now() });
                 updateDashboardStats();
-                if (!docSnap.metadata.fromCache && agencyPendingChanges.size) {
-                    syncAgenciesToCloud().catch(err => handleFirestoreError(err, 'agencies-pending-push'));
-                }
-            }, (err) => handleFirestoreError(err, 'agencies'));
+                checkStockAlerts();
+                if (currentTab === 'inventory') renderInventoryTable();
+                else if (currentTab === 'agencies') renderAgenciesTable();
+            }
 
-            // 3. Escuchar Historial de Movimientos
-            window.onSnapshot(window.collection(window.db, "lotto_movements"), (querySnapshot) => {
-                updateCloudStatusUI('connected');
-                let tempMovs = [];
-                querySnapshot.forEach((doc) => {
-                    tempMovs.push(doc.data());
+            if (localStorage.getItem('lotto_pending_inventory_sync') === 'true' && window.db && (!docSnap.metadata || !docSnap.metadata.hasPendingWrites) && !_pendingPushing.inv) {
+                _pendingPushing.inv = true;
+                window.setDoc(window.doc(window.db, "lotto_data", "inventory"), { list: inventory })
+                    .then(() => { localStorage.removeItem('lotto_pending_inventory_sync'); })
+                    .catch(err => handleFirestoreError(err, 'inventory-pending-push'))
+                    .finally(() => { _pendingPushing.inv = false; });
+            }
+        }
+
+        function applySettingsSnapshot(docSnap) {
+            updateCloudStatusUI('connected');
+            if (docSnap && docSnap.metadata && docSnap.metadata.hasPendingWrites) return;
+            settingsLoadedFromCloud = true;
+            const data = (docSnap && docSnap.exists()) ? (docSnap.data() || {}) : {};
+            const baseCategories = (Array.isArray(data.categories) && data.categories.length > 0)
+                ? normalizeCategoriesList(data.categories)
+                : ((typeof defaultCategories !== 'undefined') ? normalizeCategoriesList(defaultCategories) : normalizeCategoriesList(equipmentCategories));
+            const baseThresholds = { ...defaultStockThresholds, ...(data.thresholds || {}) };
+            const baseReceptors = (Array.isArray(data.receptors) && data.receptors.length > 0)
+                ? normalizeReceptorsList(data.receptors)
+                : normalizeReceptorsList(defaultReceptors);
+
+            const merged = applySettingsOps({
+                categories: baseCategories,
+                thresholds: baseThresholds,
+                receptors: baseReceptors
+            }, settingsPendingOps);
+
+            equipmentCategories = merged.categories;
+            stockThresholds = merged.thresholds;
+            systemReceptors = merged.receptors;
+
+            try { localStorage.setItem('lotto_categories_v2', JSON.stringify(equipmentCategories)); } catch(e){}
+            try { localStorage.setItem('lotto_stock_thresholds_v2', JSON.stringify(stockThresholds)); } catch(e){}
+            try { localStorage.setItem('lotto_receptors_v1', JSON.stringify(systemReceptors)); } catch(e){}
+
+            lastSavedSettings = JSON.stringify({ categories: equipmentCategories, thresholds: stockThresholds, receptors: systemReceptors });
+            populateTypeDropdowns();
+            populateReceptorDropdowns();
+            checkStockAlerts();
+
+            const recModal = document.getElementById('receptorsModal');
+            if (recModal && !recModal.classList.contains('hidden') && typeof renderReceptorsList === 'function') renderReceptorsList();
+            const typesModal = document.getElementById('typesModal');
+            if (typesModal && !typesModal.classList.contains('hidden') && typeof renderCategoriesList === 'function') renderCategoriesList();
+
+            if (docSnap && (!docSnap.metadata || !docSnap.metadata.fromCache) && settingsPendingOps.length > 0) {
+                syncSettingsToCloud().catch(err => handleFirestoreError(err, 'settings-pending-push'));
+            }
+        }
+
+        function applySystemUsersSnapshot(docSnap) {
+            updateCloudStatusUI('connected');
+            if (docSnap && docSnap.exists() && docSnap.data() && docSnap.data().data) {
+                userCredentials = normalizeUsersMap(docSnap.data().data);
+                try { localStorage.setItem('lotto_system_users_v3', JSON.stringify(userCredentials)); } catch (e) {}
+                populateLoginUsersDropdown();
+                if (isAuthenticated && currentRole) {
+                    if (!userCredentials[currentRole]) handleLogout();
+                    else if (typeof updateHeaderAndButtonsForRole === 'function') updateHeaderAndButtonsForRole();
+                }
+            } else if (docSnap && !docSnap.exists() && window.db) {
+                persistSystemUsers(true);
+            }
+        }
+
+        function applyDeletedItemsSnapshot(docSnap) {
+            updateCloudStatusUI('connected');
+            if (!docSnap || !docSnap.exists()) return;
+            const data = docSnap.data();
+            _cloudDeletedItemsSig = JSON.stringify([
+                (Array.isArray(data.serials) ? data.serials.map(x => String(x).trim().toUpperCase()).filter(x => x && x !== '-') : []).sort(),
+                (Array.isArray(data.ids) ? data.ids.map(x => String(x)).filter(Boolean) : []).sort()
+            ]);
+            let changed = false;
+            if (Array.isArray(data.serials)) {
+                data.serials.forEach(s => {
+                    if (s && String(s).trim() !== '-' && !deletedEquipmentSerials.has(String(s).trim().toUpperCase())) {
+                        deletedEquipmentSerials.add(String(s).trim().toUpperCase());
+                        changed = true;
+                    }
                 });
-
-                const movMap = new Map();
-                movements.forEach(m => { if (m && m.id) movMap.set(m.id, m); });
-                tempMovs.forEach(m => { if (m && m.id) movMap.set(m.id, m); });
-                movements = Array.from(movMap.values()).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-                persistMovementsSoon();
-                renderMovementsTable();
-
-                // Actualizar tracking de eliminaciones desde movimientos
-                updateDeletedEquipmentFromMovements();
-                if (typeof updateDeletedAgenciesFromMovements === 'function') {
-                    updateDeletedAgenciesFromMovements();
-                }
-                inventory = inventory.filter(i => !isEquipmentDeleted(i.serial, i.id));
-                const prevAgLen = agencies.length;
-                agencies = agencies.filter(a => typeof isAgencyDeleted !== 'function' || !isAgencyDeleted(a.id, a.code, a.name));
-
-                autoRecoverMissingEquipmentsFromMovements();
-                const recMovCount = reconcileInventoryWithMovements();
-                inventory = inventory.filter(i => !isEquipmentDeleted(i.serial, i.id));
-
-                if (recMovCount > 0) {
-                    saveData();
-                    renderInventoryTable();
-                    updateDashboardStats();
-                }
-
-                if (typeof autoRecoverMissingAgenciesFromMovements === 'function') {
-                    autoRecoverMissingAgenciesFromMovements();
-                }
-                agencies = agencies.filter(a => typeof isAgencyDeleted !== 'function' || !isAgencyDeleted(a.id, a.code, a.name));
-
-                if (agencies.length !== prevAgLen) {
-                    populateAgencyDropdowns();
-                    renderAgenciesTable();
-                    updateDashboardStats();
-                }
-            }, (err) => handleFirestoreError(err, 'movements'));
-
-            // 4. Escuchar Mantenimiento Técnico con Smart Merge
-            window.onSnapshot(window.doc(window.db, "lotto_data", "maintenance"), (docSnap) => {
-                updateCloudStatusUI('connected');
-                if (docSnap.exists()) {
-                    const cloudMaint = docSnap.data().list || [];
-                    const maintMap = new Map();
-                    cloudMaint.forEach(m => { if (m && m.id) maintMap.set(m.id, m); });
-                    const hasPendingSync = localStorage.getItem('lotto_pending_maintenance_sync') === 'true';
-                    maintenanceLog.forEach(m => {
-                        if (!m || !m.id) return;
-                        if (!maintMap.has(m.id) || hasPendingSync) {
-                            maintMap.set(m.id, m);
-                        }
-                    });
-                    maintenanceLog = Array.from(maintMap.values());
-                    lastSavedMaintenance = JSON.stringify(maintenanceLog);
-                    localStorage.setItem('lotto_maintenance_v2', lastSavedMaintenance);
-                    renderMaintenanceTable();
-
-                    if (localStorage.getItem('lotto_pending_maintenance_sync') === 'true' && window.db && !docSnap.metadata.hasPendingWrites && !_pendingPushing.maint) {
-                        _pendingPushing.maint = true;
-                        window.setDoc(window.doc(window.db, "lotto_data", "maintenance"), { list: maintenanceLog })
-                            .then(() => { localStorage.removeItem('lotto_pending_maintenance_sync'); })
-                            .catch(err => handleFirestoreError(err, 'maintenance-pending-push'))
-                            .finally(() => { _pendingPushing.maint = false; });
+            }
+            if (Array.isArray(data.ids)) {
+                data.ids.forEach(id => {
+                    if (id && !deletedEquipmentIds.has(String(id))) {
+                        deletedEquipmentIds.add(String(id));
+                        changed = true;
                     }
+                });
+            }
+            if (changed) {
+                const sArr = Array.from(deletedEquipmentSerials);
+                const iArr = Array.from(deletedEquipmentIds);
+                try {
+                    localStorage.setItem('lotto_deleted_serials', JSON.stringify(sArr));
+                    localStorage.setItem('lotto_deleted_ids', JSON.stringify(iArr));
+                } catch (e) {}
+                LottoCacheDB.set('deleted_items', { serials: sArr, ids: iArr });
+                const prevLen = inventory.length;
+                inventory = inventory.filter(i => !isEquipmentDeleted(i.serial, i.id));
+                if (inventory.length !== prevLen) {
+                    updateDashboardStats();
+                    if (currentTab === 'inventory') renderInventoryTable();
                 }
-            }, (err) => handleFirestoreError(err, 'maintenance'));
-            
-            // 5. Escuchar Configuración (Categorías, Umbrales y Receptores) con protección multiusuario
-            window.onSnapshot(window.doc(window.db, "lotto_data", "settings"), { includeMetadataChanges: true }, (docSnap) => {
-                updateCloudStatusUI('connected');
-                if (docSnap.metadata.hasPendingWrites) return;
-                settingsLoadedFromCloud = true;
-                const data = docSnap.exists() ? (docSnap.data() || {}) : {};
-                const baseCategories = (Array.isArray(data.categories) && data.categories.length > 0)
-                    ? normalizeCategoriesList(data.categories)
-                    : ((typeof defaultCategories !== 'undefined') ? normalizeCategoriesList(defaultCategories) : normalizeCategoriesList(equipmentCategories));
-                const baseThresholds = { ...defaultStockThresholds, ...(data.thresholds || {}) };
-                const baseReceptors = (Array.isArray(data.receptors) && data.receptors.length > 0)
-                    ? normalizeReceptorsList(data.receptors)
-                    : normalizeReceptorsList(defaultReceptors);
+            }
+        }
 
-                const merged = applySettingsOps({
-                    categories: baseCategories,
-                    thresholds: baseThresholds,
-                    receptors: baseReceptors
-                }, settingsPendingOps);
+        function applyAgenciesSnapshot(docSnap) {
+            updateCloudStatusUI('connected');
+            if (docSnap && docSnap.metadata && docSnap.metadata.hasPendingWrites) return;
+            _agenciesLoaded = true;
+            const cloudAg = (docSnap && docSnap.exists()) ? docSnap.data().list : [];
+            if (!Array.isArray(cloudAg)) return;
+            lastSavedAgencies = JSON.stringify(normalizeAgencies(cloudAg));
+            safeSetLocalStorage('lotto_agencies_baseline_v1', lastSavedAgencies);
+            agencies = applyAgencyChanges(cloudAg, agencyPendingChanges)
+                .filter(a => !isAgencyDeleted(a.id, a.code, a.name));
+            _agencyVersion++;
+            LottoCacheDB.set('agencies', { list: agencies, updatedAt: Date.now() });
+            updateDashboardStats();
+            if (currentTab === 'agencies') renderAgenciesTable();
+            else if (currentTab === 'inventory') renderInventoryTable();
+            if (docSnap && (!docSnap.metadata || !docSnap.metadata.fromCache) && agencyPendingChanges.size) {
+                syncAgenciesToCloud().catch(err => handleFirestoreError(err, 'agencies-pending-push'));
+            }
+        }
 
-                equipmentCategories = merged.categories;
-                stockThresholds = merged.thresholds;
-                systemReceptors = merged.receptors;
+        function applyDeletedAgenciesSnapshot(docSnap) {
+            updateCloudStatusUI('connected');
+            if (!docSnap || !docSnap.exists()) return;
+            const data = docSnap.data();
+            deletedAgencyCodes = new Set(Array.isArray(data.codes) ? data.codes.map(c => String(c).trim().toUpperCase()).filter(Boolean) : []);
+            deletedAgencyNames = new Set(Array.isArray(data.names) ? data.names.map(n => String(n).trim().toUpperCase()).filter(Boolean) : []);
+            deletedAgencyIds = new Set(Array.isArray(data.ids) ? data.ids.map(id => String(id).trim().toUpperCase()).filter(Boolean) : []);
+            _cloudDeletedAgenciesSig = _deletedAgenciesSig();
 
-                try { localStorage.setItem('lotto_categories_v2', JSON.stringify(equipmentCategories)); } catch(e){}
-                try { localStorage.setItem('lotto_stock_thresholds_v2', JSON.stringify(stockThresholds)); } catch(e){}
-                try { localStorage.setItem('lotto_receptors_v1', JSON.stringify(systemReceptors)); } catch(e){}
+            const cArr = Array.from(deletedAgencyCodes), nArr = Array.from(deletedAgencyNames), idArr = Array.from(deletedAgencyIds);
+            try {
+                localStorage.setItem('lotto_deleted_agency_codes', JSON.stringify(cArr));
+                localStorage.setItem('lotto_deleted_agency_names', JSON.stringify(nArr));
+                localStorage.setItem('lotto_deleted_agency_ids', JSON.stringify(idArr));
+            } catch (e) {}
+            LottoCacheDB.set('deleted_agencies', { codes: cArr, names: nArr, ids: idArr });
 
-                lastSavedSettings = JSON.stringify({ categories: equipmentCategories, thresholds: stockThresholds, receptors: systemReceptors });
-                populateTypeDropdowns();
-                populateReceptorDropdowns();
+            const prevLen = agencies.length;
+            agencies = agencies.filter(a => !isAgencyDeleted(a.id, a.code, a.name));
+            if (agencies.length !== prevLen) {
+                _agencyVersion++;
+                updateDashboardStats();
+                if (currentTab === 'agencies') renderAgenciesTable();
+            }
+        }
 
-                const recModal = document.getElementById('receptorsModal');
-                if (recModal && !recModal.classList.contains('hidden') && typeof renderReceptorsList === 'function') {
-                    renderReceptorsList();
-                }
-                const typesModal = document.getElementById('typesModal');
-                if (typesModal && !typesModal.classList.contains('hidden') && typeof renderCategoriesList === 'function') {
-                    renderCategoriesList();
-                }
+        function applyMaintenanceSnapshot(docSnap) {
+            updateCloudStatusUI('connected');
+            _maintLoaded = true;
+            if (!docSnap || !docSnap.exists()) {
+                if (currentTab === 'maintenance') renderMaintenanceTable();
+                return;
+            }
+            const cloudMaint = docSnap.data().list || [];
+            const maintMap = new Map();
+            cloudMaint.forEach(m => { if (m && m.id) maintMap.set(m.id, m); });
+            const hasPendingSync = localStorage.getItem('lotto_pending_maintenance_sync') === 'true';
+            maintenanceLog.forEach(m => {
+                if (!m || !m.id) return;
+                if (!maintMap.has(m.id) || hasPendingSync) maintMap.set(m.id, m);
+            });
+            const nextMaint = Array.from(maintMap.values());
+            const nextSig = JSON.stringify(nextMaint);
+            if (nextSig !== _lastMaintSigSeen) {
+                maintenanceLog = nextMaint;
+                _lastMaintSigSeen = nextSig;
+                lastSavedMaintenance = nextSig;
+                LottoCacheDB.set('maintenance', { list: maintenanceLog, updatedAt: Date.now() });
+                if (currentTab === 'maintenance') renderMaintenanceTable();
+            }
 
-                if (!docSnap.metadata.fromCache && settingsPendingOps.length > 0) {
-                    syncSettingsToCloud().catch(err => handleFirestoreError(err, 'settings-pending-push'));
-                }
-            }, (err) => handleFirestoreError(err, 'settings'));
+            if (localStorage.getItem('lotto_pending_maintenance_sync') === 'true' && window.db && (!docSnap.metadata || !docSnap.metadata.hasPendingWrites) && !_pendingPushing.maint) {
+                _pendingPushing.maint = true;
+                window.setDoc(window.doc(window.db, "lotto_data", "maintenance"), { list: maintenanceLog })
+                    .then(() => { localStorage.removeItem('lotto_pending_maintenance_sync'); })
+                    .catch(err => handleFirestoreError(err, 'maintenance-pending-push'))
+                    .finally(() => { _pendingPushing.maint = false; });
+            }
+        }
 
-            // 6. Escuchar Credenciales y Permisos de Usuarios (lotto_data/system_users)
-            window.onSnapshot(window.doc(window.db, "lotto_data", "system_users"), (docSnap) => {
-                updateCloudStatusUI('connected');
-                if (docSnap.exists() && docSnap.data() && docSnap.data().data) {
-                    userCredentials = normalizeUsersMap(docSnap.data().data);
-                    try { localStorage.setItem('lotto_system_users_v3', JSON.stringify(userCredentials)); } catch (e) {}
-                    populateLoginUsersDropdown();
-                    if (isAuthenticated && currentRole) {
-                        if (!userCredentials[currentRole]) {
-                            handleLogout();
-                        } else {
-                            updateRoleUI();
-                        }
-                    }
-                } else {
-                    // Inicializar el documento system_users en la nube con los 8 usuarios oficiales sin tocar nada más
-                    persistSystemUsers(true);
-                }
-            }, (err) => handleFirestoreError(err, 'system_users'));
+        // ---- Consulta ligera de usuarios solo para Login (8.7 KB) ----
+        function fetchSystemUsersLight() {
+            if (_usersFetchPromise) return _usersFetchPromise;
+            if (!window.db || typeof window.getDoc !== 'function') return Promise.resolve();
+            _usersFetchPromise = window.getDoc(window.doc(window.db, "lotto_data", "system_users"))
+                .then(docSnap => {
+                    applySystemUsersSnapshot(docSnap);
+                })
+                .catch(e => { console.warn('[Login] Consulta ligera de usuarios falló (usando caché):', e); });
+            return _usersFetchPromise;
+        }
 
-            // 7. Escuchar Registro de Equipos Eliminados
-            window.onSnapshot(window.doc(window.db, "lotto_data", "deleted_items"), (docSnap) => {
-                updateCloudStatusUI('connected');
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    _cloudDeletedItemsSig = JSON.stringify([
-                        (Array.isArray(data.serials) ? data.serials.map(x => String(x).trim().toUpperCase()).filter(x => x && x !== '-') : []).sort(),
-                        (Array.isArray(data.ids) ? data.ids.map(x => String(x)).filter(Boolean) : []).sort()
+        // ---- Carga inicial paralela SOLO para Inventario + KPIs ----
+        async function loadInitialCloudDataParallel() {
+            if (!window.db) return;
+            try {
+                const [invSnap, settingsSnap, delItemsSnap, usersSnap] = await Promise.all([
+                    window.getDoc(window.doc(window.db, "lotto_data", "inventory")),
+                    window.getDoc(window.doc(window.db, "lotto_data", "settings")),
+                    window.getDoc(window.doc(window.db, "lotto_data", "deleted_items")),
+                    window.getDoc(window.doc(window.db, "lotto_data", "system_users"))
+                ]);
+                applyDeletedItemsSnapshot(delItemsSnap);
+                applySettingsSnapshot(settingsSnap);
+                applySystemUsersSnapshot(usersSnap);
+                applyInventorySnapshot(invSnap);
+            } catch (err) {
+                handleFirestoreError(err, 'initial-parallel');
+            }
+
+            // Suscripciones activas en tiempo real solo para Inventario y Config
+            if (!_listeners.inv) {
+                _listeners.inv = true;
+                window.onSnapshot(window.doc(window.db, "lotto_data", "inventory"), (docSnap) => applyInventorySnapshot(docSnap), (err) => handleFirestoreError(err, 'inventory'));
+            }
+            if (!_listeners.settings) {
+                _listeners.settings = true;
+                window.onSnapshot(window.doc(window.db, "lotto_data", "settings"), { includeMetadataChanges: true }, (docSnap) => applySettingsSnapshot(docSnap), (err) => handleFirestoreError(err, 'settings'));
+            }
+            if (!_listeners.users) {
+                _listeners.users = true;
+                window.onSnapshot(window.doc(window.db, "lotto_data", "system_users"), (docSnap) => applySystemUsersSnapshot(docSnap), (err) => handleFirestoreError(err, 'system_users'));
+            }
+            if (!_listeners.delItems) {
+                _listeners.delItems = true;
+                window.onSnapshot(window.doc(window.db, "lotto_data", "deleted_items"), (docSnap) => applyDeletedItemsSnapshot(docSnap), (err) => handleFirestoreError(err, 'deleted_items'));
+            }
+
+            // Agencias en segundo plano tras pintar Inventario (actualiza KPI 793 y receptores sin frenar arranque)
+            const scheduleBgAgencies = () => setTimeout(() => {
+                ensureAgenciesLoaded({ silent: true });
+            }, 0);
+            if (typeof requestAnimationFrame === 'function') requestAnimationFrame(scheduleBgAgencies);
+            else scheduleBgAgencies();
+        }
+
+        // ---- Carga diferida de Agencias POS ----
+        function ensureAgenciesLoaded(opts = {}) {
+            if (!opts.silent && currentTab === 'agencies' && agencies.length === 0) {
+                renderTableSkeleton('agenciesTableBody', 8, 6);
+            }
+            if (_agenciesLoaded && _listeners.ag) return Promise.resolve();
+            if (_agenciesPromise) return _agenciesPromise;
+            if (!window.db) {
+                _agenciesLoaded = true;
+                return Promise.resolve();
+            }
+            _agenciesPromise = (async () => {
+                try {
+                    const [agSnap, delAgSnap] = await Promise.all([
+                        window.getDoc(window.doc(window.db, "lotto_data", "agencies")),
+                        window.getDoc(window.doc(window.db, "lotto_data", "deleted_agencies"))
                     ]);
-                    let changed = false;
-                    if (Array.isArray(data.serials)) {
-                        data.serials.forEach(s => {
-                            if (s && String(s).trim() !== '-' && !deletedEquipmentSerials.has(String(s).trim().toUpperCase())) {
-                                deletedEquipmentSerials.add(String(s).trim().toUpperCase());
-                                changed = true;
-                            }
-                        });
+                    applyDeletedAgenciesSnapshot(delAgSnap);
+                    applyAgenciesSnapshot(agSnap);
+                } catch (err) {
+                    handleFirestoreError(err, 'agencies-lazy');
+                } finally {
+                    if (!_listeners.ag && window.db) {
+                        _listeners.ag = true;
+                        window.onSnapshot(window.doc(window.db, "lotto_data", "agencies"), { includeMetadataChanges: true }, (docSnap) => applyAgenciesSnapshot(docSnap), (err) => handleFirestoreError(err, 'agencies'));
                     }
-                    if (Array.isArray(data.ids)) {
-                        data.ids.forEach(id => {
-                            if (id && !deletedEquipmentIds.has(String(id))) {
-                                deletedEquipmentIds.add(String(id));
-                                changed = true;
-                            }
-                        });
+                    if (!_listeners.delAgencies && window.db) {
+                        _listeners.delAgencies = true;
+                        window.onSnapshot(window.doc(window.db, "lotto_data", "deleted_agencies"), (docSnap) => applyDeletedAgenciesSnapshot(docSnap), (err) => handleFirestoreError(err, 'deleted_agencies'));
                     }
+                    _agenciesPromise = null;
+                }
+            })();
+            return _agenciesPromise;
+        }
+
+        // ---- Carga diferida + incremental + últimos 50 de Movimientos ----
+        function attachRecentMovementsListener() {
+            if (_listeners.movRecent || !window.db || typeof window.query !== 'function') return;
+            _listeners.movRecent = true;
+            try {
+                const qRecent = window.query(
+                    window.collection(window.db, "lotto_movements"),
+                    window.orderBy("date", "desc"),
+                    window.limit(50)
+                );
+                window.onSnapshot(qRecent, (querySnapshot) => {
+                    updateCloudStatusUI('connected');
+                    const batch = [];
+                    querySnapshot.forEach(d => batch.push(d.data()));
+                    const changed = mergeMovementsInPlace(batch);
+                    if (_movementsMode === 'none') _movementsMode = 'recent50';
+                    _movementsLoaded = true;
                     if (changed) {
-                        try {
-                            localStorage.setItem('lotto_deleted_serials', JSON.stringify(Array.from(deletedEquipmentSerials)));
-                            localStorage.setItem('lotto_deleted_ids', JSON.stringify(Array.from(deletedEquipmentIds)));
-                        } catch (e) {}
-                        const prevLen = inventory.length;
-                        inventory = inventory.filter(i => !isEquipmentDeleted(i.serial, i.id));
-                        if (inventory.length !== prevLen) {
-                            renderAll();
+                        LottoCacheDB.set('movements', { list: movements, mode: _movementsMode, maxDate: _movementsMaxDate, updatedAt: Date.now() });
+                        if (currentTab === 'movements') renderMovementsTable();
+                    }
+                }, (err) => handleFirestoreError(err, 'movements-recent'));
+            } catch (e) {
+                console.warn('[Movements] Listener reciente falló:', e);
+            }
+        }
+
+        function ensureMovementsTabLoaded() {
+            if (currentTab === 'movements' && !_movementsLoaded && movements.length === 0) {
+                renderTableSkeleton('movementsTableBody', 9, 6);
+            }
+            if (_movementsInitialPromise) return _movementsInitialPromise;
+            if (!window.db) {
+                _movementsLoaded = true;
+                if (_movementsMode === 'none') _movementsMode = 'full';
+                if (currentTab === 'movements') renderMovementsTable();
+                return Promise.resolve();
+            }
+
+            _movementsInitialPromise = (async () => {
+                try {
+                    // Conteo total sin descargar los 4,068 docs
+                    if (typeof window.getCountFromServer === 'function') {
+                        window.getCountFromServer(window.collection(window.db, "lotto_movements"))
+                            .then(snap => {
+                                _serverMovCount = snap.data().count;
+                                if (currentTab === 'movements') renderMovementsTable();
+                            }).catch(() => {});
+                    }
+
+                    if (_movementsMode === 'full' && _movementsMaxDate && typeof window.query === 'function') {
+                        // Stale-while-revalidate incremental: solo movimientos nuevos tras la última fecha guardada
+                        const qInc = window.query(
+                            window.collection(window.db, "lotto_movements"),
+                            window.where("date", ">", _movementsMaxDate)
+                        );
+                        const snap = await window.getDocs(qInc);
+                        const batch = [];
+                        snap.forEach(d => batch.push(d.data()));
+                        if (mergeMovementsInPlace(batch)) {
+                            LottoCacheDB.set('movements', { list: movements, mode: 'full', maxDate: _movementsMaxDate, updatedAt: Date.now() });
                         }
+                        _movementsLoaded = true;
+                    } else if (typeof window.query === 'function') {
+                        // Primera carga: traer únicamente los últimos 50 por fecha descendente
+                        const q50 = window.query(
+                            window.collection(window.db, "lotto_movements"),
+                            window.orderBy("date", "desc"),
+                            window.limit(50)
+                        );
+                        const snap = await window.getDocs(q50);
+                        const batch = [];
+                        snap.forEach(d => batch.push(d.data()));
+                        mergeMovementsInPlace(batch);
+                        if (_movementsMode === 'none') _movementsMode = 'recent50';
+                        _movementsLoaded = true;
+                        LottoCacheDB.set('movements', { list: movements, mode: _movementsMode, maxDate: _movementsMaxDate, updatedAt: Date.now() });
+                    }
+                    attachRecentMovementsListener();
+                    if (currentTab === 'movements') renderMovementsTable();
+                } catch (err) {
+                    handleFirestoreError(err, 'movements-lazy');
+                } finally {
+                    _movementsInitialPromise = null;
+                }
+            })();
+            return _movementsInitialPromise;
+        }
+
+        function ensureFullMovementsLoaded(opts = {}) {
+            if (_movementsMode === 'full' && _movementsLoaded && _serverMovCount !== null && movements.length >= _serverMovCount) {
+                return Promise.resolve();
+            }
+            if (_movementsFullPromise) return _movementsFullPromise;
+            if (!window.db) {
+                _movementsMode = 'full';
+                _movementsLoaded = true;
+                return Promise.resolve();
+            }
+
+            if (!opts.quietToast && currentTab === 'movements') {
+                updateMovementsHistoryBanner(true);
+            }
+
+            _movementsFullPromise = (async () => {
+                try {
+                    const snap = await window.getDocs(window.collection(window.db, "lotto_movements"));
+                    const batch = [];
+                    snap.forEach(d => batch.push(d.data()));
+                    mergeMovementsInPlace(batch);
+                    _movementsMode = 'full';
+                    _movementsLoaded = true;
+                    _serverMovCount = movements.length;
+                    await LottoCacheDB.set('movements', { list: movements, mode: 'full', maxDate: _movementsMaxDate, updatedAt: Date.now() });
+                    attachRecentMovementsListener();
+                    if (currentTab === 'movements') renderMovementsTable();
+                    if (!opts.quietToast) showToast(`Historial completo cargado (${movements.length} movimientos).`, 'success');
+                } catch (err) {
+                    handleFirestoreError(err, 'movements-full');
+                } finally {
+                    _movementsFullPromise = null;
+                    if (currentTab === 'movements') updateMovementsHistoryBanner(false);
+                    if (_movementsMode === 'full' && !window._fullRecDone) {
+                        window._fullRecDone = true;
+                        setTimeout(() => {
+                            try {
+                                const c = reconcileInventoryWithMovements();
+                                if (c > 0) { saveData(); renderAll(); }
+                            } catch (e) {}
+                        }, 80);
                     }
                 }
-            }, (err) => handleFirestoreError(err, 'deleted_items'));
+            })();
+            return _movementsFullPromise;
+        }
 
-            // 8. Escuchar Registro de Agencias Eliminadas
-            window.onSnapshot(window.doc(window.db, "lotto_data", "deleted_agencies"), (docSnap) => {
-                updateCloudStatusUI('connected');
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    const newCodes = new Set(Array.isArray(data.codes) ? data.codes.map(c => String(c).trim().toUpperCase()).filter(Boolean) : []);
-                    const newNames = new Set(Array.isArray(data.names) ? data.names.map(n => String(n).trim().toUpperCase()).filter(Boolean) : []);
-                    const newIds = new Set(Array.isArray(data.ids) ? data.ids.map(id => String(id).trim().toUpperCase()).filter(Boolean) : []);
+        function maybeExpandMovementsForPagination() {
+            if (_movementsMode === 'full' || !window.db) return;
+            const st = pagination.movements;
+            if (st.pageSize === 'all' || (st.currentPage * (Number(st.pageSize) || 25)) > movements.length) {
+                ensureFullMovementsLoaded({ quietToast: true });
+            }
+        }
 
-                    deletedAgencyCodes = newCodes;
-                    deletedAgencyNames = newNames;
-                    deletedAgencyIds = newIds;
-                    _cloudDeletedAgenciesSig = _deletedAgenciesSig();
-
-                    try {
-                        localStorage.setItem('lotto_deleted_agency_codes', JSON.stringify(Array.from(deletedAgencyCodes)));
-                        localStorage.setItem('lotto_deleted_agency_names', JSON.stringify(Array.from(deletedAgencyNames)));
-                        localStorage.setItem('lotto_deleted_agency_ids', JSON.stringify(Array.from(deletedAgencyIds)));
-                    } catch (e) {}
-
-                    const prevLen = agencies.length;
-                    agencies = agencies.filter(a => !isAgencyDeleted(a.id, a.code, a.name));
-                    if (agencies.length !== prevLen) {
-                        populateAgencyDropdowns();
-                        renderAgenciesTable();
-                        updateDashboardStats();
-                    }
+        function handleMovementsFilterTrigger() {
+            if (_movementsMode !== 'full' && window.db) {
+                const q = (document.getElementById('movementSearchInput')?.value || '').trim();
+                const rf = document.getElementById('movementReceptorFilter')?.value || '';
+                const uf = document.getElementById('movementUserFilter')?.value || '';
+                if (q || rf || uf) {
+                    ensureFullMovementsLoaded({ quietToast: true });
                 }
-            }, (err) => handleFirestoreError(err, 'deleted_agencies'));
-            
-            showToast('Sincronización activa', 'success');
+            }
+            applyMovementsFilter();
+        }
+
+        function clearMovementSearch() {
+            const inp = document.getElementById('movementSearchInput');
+            if (inp) inp.value = '';
+            if (pagination.movements) pagination.movements.currentPage = 1;
+            renderMovementsTable();
+        }
+
+        // ---- Carga diferida de Mantenimiento ----
+        function ensureMaintenanceLoaded() {
+            if (_maintLoaded && _listeners.maint) return Promise.resolve();
+            if (_maintPromise) return _maintPromise;
+            if (!window.db) {
+                _maintLoaded = true;
+                return Promise.resolve();
+            }
+            if (currentTab === 'maintenance' && maintenanceLog.length === 0) {
+                renderTableSkeleton('maintenanceTableBody', 7, 5);
+            }
+            _maintPromise = (async () => {
+                try {
+                    const snap = await window.getDoc(window.doc(window.db, "lotto_data", "maintenance"));
+                    applyMaintenanceSnapshot(snap);
+                } catch (err) {
+                    handleFirestoreError(err, 'maintenance-lazy');
+                } finally {
+                    if (!_listeners.maint && window.db) {
+                        _listeners.maint = true;
+                        window.onSnapshot(window.doc(window.db, "lotto_data", "maintenance"), (docSnap) => applyMaintenanceSnapshot(docSnap), (err) => handleFirestoreError(err, 'maintenance'));
+                    }
+                    _maintPromise = null;
+                }
+            })();
+            return _maintPromise;
+        }
+
+        function loadDataFromFirestore() {
+            return loadInitialCloudDataParallel();
         }
 
 
@@ -4249,7 +4728,7 @@ service cloud.firestore {
         // ==========================================
         function convertNativeSelectsToCustom() {
             document.querySelectorAll('select:not(.custom-select-applied)').forEach(select => {
-                if (select.id === 'cameraSelect' || select.id === 'loginRoleSelect') return;
+                if (select.id === 'cameraSelect' || select.id === 'loginRoleSelect' || select.classList.contains('no-custom-select')) return;
                 
                 select.classList.add('custom-select-applied');
                 select.style.display = 'none';
@@ -4280,54 +4759,53 @@ service cloud.firestore {
                 // z-[99999] ensures it overlays over all modals and elements
                 list.className = 'absolute z-[99999] w-full bg-white border border-slate-200 rounded-lg shadow-xl mt-1 max-h-56 overflow-y-auto hidden';
                 
+                let _optionsDirty = true;
                 const renderOptions = () => {
-                    list.innerHTML = '';
+                    _optionsDirty = false;
+                    const frag = document.createDocumentFragment();
                     Array.from(select.options).forEach((opt, index) => {
                         if (opt.style.display === 'none') return;
-                        
                         const item = document.createElement('div');
-                        item.className = 'px-3 py-2 text-xs sm:text-sm cursor-pointer hover:bg-brand-50 text-slate-700 transition ' + 
+                        item.className = 'px-3 py-2 text-xs sm:text-sm cursor-pointer hover:bg-brand-50 text-slate-700 transition ' +
                                          (select.selectedIndex === index ? 'bg-brand-50 font-bold text-brand-700' : 'font-medium');
                         item.innerText = opt.text;
-                        
                         item.onclick = (e) => {
                             e.stopPropagation();
                             select.selectedIndex = index;
                             textSpan.innerText = opt.text;
                             list.classList.add('hidden');
-                            
-                            // Trigger native change event so app logic still works
                             const event = new Event('change', { bubbles: true });
                             select.dispatchEvent(event);
-                            renderOptions();
+                            _optionsDirty = true;
                         };
-                        list.appendChild(item);
+                        frag.appendChild(item);
                     });
+                    list.innerHTML = '';
+                    list.appendChild(frag);
                 };
-                renderOptions();
 
                 head.onclick = (e) => {
                     e.stopPropagation();
-                    // Close all other open custom selects
                     document.querySelectorAll('.custom-select-wrapper > div:nth-child(3)').forEach(el => {
                         if (el !== list) el.classList.add('hidden');
                     });
+                    const willOpen = list.classList.contains('hidden');
+                    if (willOpen && _optionsDirty) renderOptions();
                     list.classList.toggle('hidden');
                 };
 
                 wrapper.appendChild(head);
                 wrapper.appendChild(list);
 
-                // Auto-update custom dropdown when original select options change
                 const observer = new MutationObserver(() => {
-                    renderOptions();
+                    _optionsDirty = true;
                     textSpan.innerText = getSelectedText();
+                    if (!list.classList.contains('hidden')) renderOptions();
                 });
                 observer.observe(select, { childList: true, attributes: true, subtree: true });
-                
-                // Keep original value synced if JS changes it programmatically
+
                 select.addEventListener('change', () => {
-                    renderOptions();
+                    _optionsDirty = true;
                     textSpan.innerText = getSelectedText();
                 });
             });
@@ -4339,49 +4817,59 @@ service cloud.firestore {
             });
         });
 
-        function initApp() {
-            if (window.__appInitialized) return;
-            window.__appInitialized = true;
-            try {
-                initSignatureCanvases();
-            } catch (e) {
-                console.warn('Signature canvases deferred:', e);
-            }
-            // Sincronizar en memoria receptores de agencias con equipos
-            if (Array.isArray(inventory) && Array.isArray(agencies)) {
-                inventory.forEach(item => {
-                    if (item.agency && item.agency !== '-' && !isWarehouse(item.status)) {
-                        const agObj = findAgencyForEquipment(item.agency);
-                        if (agObj && agObj.supervisor && agObj.supervisor !== '-' && !agObj.supervisor.toLowerCase().includes('asignar')) {
-                            item.receptor = agObj.supervisor;
-                            if (agObj.owner && agObj.owner !== '-') item.owner = agObj.owner;
-                        }
-                    }
-                });
-            }
+        async function startAuthenticatedApp() {
+            if (window.__appStarted) return;
+            window.__appStarted = true;
+            document.body.classList.remove('app-locked');
+
+            try { initSignatureCanvases(); } catch (e) { console.warn('Signature canvases deferred:', e); }
             populateTypeDropdowns();
-            populateAgencyDropdowns();
             populateReceptorDropdowns();
-            updateRoleUI();
-            
-            // Execute Custom Dropdown Converter for Chrome Bug Fix
             convertNativeSelectsToCustom();
-            
-            renderAll(); // RENDERIZADO INMEDIATO OFFLINE-FIRST (424 EQUIPOS)
-            
-            if (window.firebaseInitialized) {
-                loadDataFromFirestore();
+            updateHeaderAndButtonsForRole();
+
+            // 1. Stale-while-revalidate: hidratar caché de IndexedDB al instante (~15ms)
+            await hydrateCacheFromIDB();
+
+            if (_invInitialDone && inventory.length > 0) {
+                updateDashboardStats();
+                checkStockAlerts();
+                renderInventoryTable();
             } else {
-                window.addEventListener('firebaseReady', loadDataFromFirestore);
+                updateDashboardStats();
+                renderTableSkeleton('inventoryTableBody', 9, 6);
+            }
+
+            // 2. Descarga paralela solo de lo necesario para Inventario al conectar Firebase
+            if (window.firebaseInitialized) {
+                loadInitialCloudDataParallel();
+            } else {
+                window.addEventListener('firebaseReady', loadInitialCloudDataParallel, { once: true });
+            }
+        }
+
+        function bootLoginFirst() {
+            if (window.__bootDone) return;
+            window.__bootDone = true;
+            populateLoginUsersDropdown();
+            if (!isAuthenticated || !currentRole || !userCredentials[currentRole]) {
+                document.body.classList.add('app-locked');
+                openLoginModal(true);
+                if (window.firebaseInitialized) {
+                    fetchSystemUsersLight();
+                } else {
+                    window.addEventListener('firebaseReady', fetchSystemUsersLight, { once: true });
+                }
+            } else {
+                startAuthenticatedApp();
             }
         }
 
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initApp);
+            document.addEventListener('DOMContentLoaded', bootLoginFirst);
         } else {
-            initApp();
+            bootLoginFirst();
         }
-        window.addEventListener('load', initApp);
 
         window.addEventListener('resize', () => {
             if (canvas && !document.getElementById('dispatchModal').classList.contains('hidden')) {
@@ -4556,11 +5044,8 @@ service cloud.firestore {
             }
         }
 
-        function updateRoleUI() {
-            if (!isAuthenticated || !currentRole || !userCredentials[currentRole]) {
-                openLoginModal(true);
-                return;
-            }
+        function updateHeaderAndButtonsForRole() {
+            if (!isAuthenticated || !currentRole || !userCredentials[currentRole]) return;
 
             const roleBadge = document.getElementById('roleBadge');
             const roleBadgeMobile = document.getElementById('roleBadgeMobile');
@@ -4640,21 +5125,41 @@ service cloud.firestore {
             }
 
             if (typeof updateCambioPendingUI === 'function') updateCambioPendingUI();
-            renderInventoryTable();
-            renderAgenciesTable();
-            renderMovementsTable();
-            renderMaintenanceTable();
+        }
+
+        function updateRoleUI() {
+            if (!isAuthenticated || !currentRole || !userCredentials[currentRole]) {
+                openLoginModal(true);
+                return;
+            }
+            updateHeaderAndButtonsForRole();
+            if (currentTab === 'inventory') renderInventoryTable();
+            else if (currentTab === 'agencies') renderAgenciesTable();
+            else if (currentTab === 'movements') renderMovementsTable();
+            else if (currentTab === 'maintenance') renderMaintenanceTable();
+        }
+
+        function setLoginLoadingState(loading) {
+            const btn = document.getElementById('loginSubmitBtn');
+            const icon = document.getElementById('loginSubmitIcon');
+            const label = document.getElementById('loginSubmitLabel');
+            if (!btn) return;
+            btn.disabled = !!loading;
+            if (icon) icon.className = loading ? 'fa-solid fa-circle-notch fa-spin' : 'fa-solid fa-key';
+            if (label) label.innerText = loading ? 'Iniciando sesión...' : 'Iniciar Sesión';
         }
 
         function openLoginModal(forceMandatory = false) {
             populateLoginUsersDropdown();
             document.getElementById('loginPasswordInput').value = '';
             document.getElementById('loginErrorMsg').classList.add('hidden');
-            
+            setLoginLoadingState(false);
+
             const cancelBtn = document.getElementById('loginCancelBtn');
             const closeBtn = document.getElementById('loginCloseBtn');
 
             if (!isAuthenticated || forceMandatory) {
+                document.body.classList.add('app-locked');
                 if (cancelBtn) cancelBtn.classList.add('hidden');
                 if (closeBtn) closeBtn.classList.add('hidden');
             } else {
@@ -4672,30 +5177,64 @@ service cloud.firestore {
 
         function handleLoginSubmit(e) {
             e.preventDefault();
+            const btn = document.getElementById('loginSubmitBtn');
+            if (btn && btn.disabled) return;
+
             const selectedRole = document.getElementById('loginRoleSelect').value;
             const pwd = document.getElementById('loginPasswordInput').value.trim();
             const errorMsg = document.getElementById('loginErrorMsg');
+            errorMsg.classList.add('hidden');
 
-            const targetCreds = userCredentials[selectedRole];
-            if (!targetCreds) {
-                errorMsg.innerText = '⚠️ Usuario no encontrado.';
-                errorMsg.classList.remove('hidden');
-                return;
-            }
+            setLoginLoadingState(true);
 
-            if (pwd === targetCreds.password) {
-                isAuthenticated = true;
-                currentRole = selectedRole;
+            const proceed = async () => {
+                // Si el doc ligero de usuarios aún está en vuelo (< 1s), esperarlo brevemente antes de rechazar
+                if (_usersFetchPromise) {
+                    try {
+                        await Promise.race([_usersFetchPromise, new Promise(r => setTimeout(r, 1200))]);
+                    } catch (err) {}
+                } else if (window.db && !navigator.onLine === false) {
+                    try {
+                        await Promise.race([fetchSystemUsersLight(), new Promise(r => setTimeout(r, 800))]);
+                    } catch (err) {}
+                }
 
-                sessionStorage.setItem('lotto_auth', 'true');
-                sessionStorage.setItem('lotto_role', selectedRole);
+                const targetCreds = userCredentials[selectedRole];
+                if (!targetCreds) {
+                    setLoginLoadingState(false);
+                    errorMsg.innerText = '⚠️ Usuario no encontrado.';
+                    errorMsg.classList.remove('hidden');
+                    return;
+                }
 
-                updateRoleUI();
-                closeModal('loginModal');
-                showToast(`¡Bienvenido! Sesión iniciada como ${targetCreds.name}`);
+                if (pwd === targetCreds.password) {
+                    isAuthenticated = true;
+                    currentRole = selectedRole;
+                    sessionStorage.setItem('lotto_auth', 'true');
+                    sessionStorage.setItem('lotto_role', selectedRole);
+
+                    document.body.classList.remove('app-locked');
+                    closeModal('loginModal');
+                    setLoginLoadingState(false);
+
+                    if (!window.__appStarted) {
+                        await startAuthenticatedApp();
+                    } else {
+                        updateRoleUI();
+                    }
+                    showToast(`¡Bienvenido! Sesión iniciada como ${targetCreds.name}`);
+                } else {
+                    setLoginLoadingState(false);
+                    errorMsg.innerText = '⚠️ Contraseña incorrecta. Verifique la clave ingresada e inténtelo de nuevo.';
+                    errorMsg.classList.remove('hidden');
+                }
+            };
+
+            // Ceder 1 frame para que el spinner se pinte de inmediato antes del trabajo JS
+            if (typeof requestAnimationFrame === 'function') {
+                requestAnimationFrame(() => setTimeout(proceed, 0));
             } else {
-                errorMsg.innerText = '⚠️ Contraseña incorrecta. Verifique la clave ingresada e inténtelo de nuevo.';
-                errorMsg.classList.remove('hidden');
+                setTimeout(proceed, 0);
             }
         }
 
@@ -5025,32 +5564,42 @@ service cloud.firestore {
                 agTab.className = 'px-3 py-2 font-semibold text-xs sm:text-sm rounded-lg transition-all flex items-center space-x-1.5 bg-indigo-600 text-white shadow-sm shrink-0';
                 agView.classList.remove('hidden');
                 filterBar.classList.add('hidden');
+                if (_agenciesLoaded) renderAgenciesTable();
+                else ensureAgenciesLoaded();
             } else if (tab === 'movements') {
                 movTab.className = 'px-3 py-2 font-semibold text-xs sm:text-sm rounded-lg transition-all flex items-center space-x-1.5 bg-brand-600 text-white shadow-sm shrink-0';
                 movView.classList.remove('hidden');
                 filterBar.classList.add('hidden');
+                if (_movementsLoaded) {
+                    renderMovementsTable();
+                    if (_movementsMode === 'full' && _movementsMaxDate) ensureMovementsTabLoaded();
+                } else {
+                    ensureMovementsTabLoaded();
+                }
             } else if (tab === 'maintenance') {
                 maintTab.className = 'px-3 py-2 font-semibold text-xs sm:text-sm rounded-lg transition-all flex items-center space-x-1.5 bg-rose-600 text-white shadow-sm shrink-0';
                 maintView.classList.remove('hidden');
                 filterBar.classList.add('hidden');
+                if (_maintLoaded) renderMaintenanceTable();
+                else ensureMaintenanceLoaded();
             }
         }
 
-        // --- Rendimiento: agrupa guardados/pintados que antes se repetian en cada sincronizacion ---
+        // --- Rendimiento: persistencia asíncrona en IndexedDB sin bloquear con LZString ---
         let _movPersistTimer = null;
         function persistMovementsSoon() {
             clearTimeout(_movPersistTimer);
             _movPersistTimer = setTimeout(function () {
                 _movPersistTimer = null;
-                safeSetLocalStorage('lotto_movements_v2', JSON.stringify(movements));
-            }, 1500);
+                _movementsMaxDate = getMaxMovDate(movements);
+                LottoCacheDB.set('movements', {
+                    list: movements,
+                    mode: _movementsMode === 'none' ? 'recent50' : _movementsMode,
+                    maxDate: _movementsMaxDate,
+                    updatedAt: Date.now()
+                });
+            }, 600);
         }
-        window.addEventListener('beforeunload', function () {
-            if (_movPersistTimer) {
-                clearTimeout(_movPersistTimer); _movPersistTimer = null;
-                try { safeSetLocalStorage('lotto_movements_v2', JSON.stringify(movements)); } catch (e) {}
-            }
-        });
         let _renderAllTimer = null;
         function scheduleRenderAll() {
             clearTimeout(_renderAllTimer);
@@ -5288,6 +5837,9 @@ service cloud.firestore {
 
         function addMovement(movObj) {
             movements.push(movObj);
+            _movVersion++;
+            if (movObj && movObj.date && String(movObj.date) > _movementsMaxDate) _movementsMaxDate = String(movObj.date);
+            if (_serverMovCount !== null) _serverMovCount++;
             if (window.db) {
                 window.setDoc(window.doc(window.db, "lotto_movements", movObj.id), movObj).catch(err => {
                     console.error("Error saving movement:", err);
@@ -5295,20 +5847,19 @@ service cloud.firestore {
                 });
             }
             persistMovementsSoon();
-            reconcileInventoryWithMovements();
         }
 
         function saveData() {
             captureAgencyChanges();
-            // Depurar eliminados antes de guardar
             if (typeof isEquipmentDeleted === 'function') inventory = inventory.filter(i => !isEquipmentDeleted(i.serial, i.id));
             if (typeof isAgencyDeleted === 'function') agencies = agencies.filter(a => !isAgencyDeleted(a.id, a.code, a.name));
+            _agencyVersion++;
 
-            // Guardado local obligatorio primero
-            try { localStorage.setItem('lotto_inventory_v2', JSON.stringify(inventory)); } catch (e) { safeSetLocalStorage('lotto_inventory_v2', JSON.stringify(inventory)); }
-            try { localStorage.setItem('lotto_agencies_v2', JSON.stringify(agencies)); } catch (e) { safeSetLocalStorage('lotto_agencies_v2', JSON.stringify(agencies)); }
+            // Guardado local asíncrono en IndexedDB (sin límite de 5MB ni bloqueos de JSON/LZString)
+            LottoCacheDB.set('inventory', { list: inventory, updatedAt: Date.now() });
+            LottoCacheDB.set('agencies', { list: agencies, updatedAt: Date.now() });
+            LottoCacheDB.set('maintenance', { list: maintenanceLog, updatedAt: Date.now() });
             persistMovementsSoon();
-            try { localStorage.setItem('lotto_maintenance_v2', JSON.stringify(maintenanceLog)); } catch (e) { safeSetLocalStorage('lotto_maintenance_v2', JSON.stringify(maintenanceLog)); }
             try { localStorage.setItem('lotto_categories_v2', JSON.stringify(equipmentCategories)); } catch (e) { safeSetLocalStorage('lotto_categories_v2', JSON.stringify(equipmentCategories)); }
             try { localStorage.setItem('lotto_stock_thresholds_v2', JSON.stringify(stockThresholds)); } catch (e) { safeSetLocalStorage('lotto_stock_thresholds_v2', JSON.stringify(stockThresholds)); }
             try { localStorage.setItem('lotto_receptors_v1', JSON.stringify(systemReceptors)); } catch (e) { safeSetLocalStorage('lotto_receptors_v1', JSON.stringify(systemReceptors)); }
@@ -5402,10 +5953,10 @@ service cloud.firestore {
         function renderAll() {
             updateDashboardStats();
             checkStockAlerts();
-            renderInventoryTable();
-            renderAgenciesTable();
-            renderMovementsTable();
-            renderMaintenanceTable();
+            if (currentTab === 'inventory') renderInventoryTable();
+            else if (currentTab === 'agencies') renderAgenciesTable();
+            else if (currentTab === 'movements') renderMovementsTable();
+            else if (currentTab === 'maintenance') renderMaintenanceTable();
         }
 
                 function updateDashboardStats() {
@@ -5418,7 +5969,7 @@ service cloud.firestore {
             const elMaintenance = document.getElementById('statMaintenance');
             if (elMaintenance) document.getElementById('statMaintenance').innerText = inventory.filter(i => isMaintenance(i.status)).length;
             const elAgencies = document.getElementById('statAgencies');
-            if (elAgencies) elAgencies.innerText = agencies.length;
+            if (elAgencies) elAgencies.innerText = (_agenciesLoaded || agencies.length > 0) ? agencies.length : '...';
             if (typeof updateCambioPendingUI === 'function') updateCambioPendingUI();
         }
 
@@ -5903,20 +6454,53 @@ service cloud.firestore {
             return normalizeTransactionType(value) || 'Sin registrar';
         }
 
-        // BÚSQUEDA ROBUSTA DE AGENCIA POR NOMBRE, CÓDIGO O ID
+        // ÍNDICE EN O(1) DE AGENCIAS (ELIMINA MILLONES DE COMPARACIONES LINEALES)
+        let _agIdxCache = null;
+        let _agIdxVersion = -1;
+        function getAgencyIndexes() {
+            if (_agIdxCache && _agIdxVersion === _agencyVersion && _agIdxCache.len === agencies.length) {
+                return _agIdxCache;
+            }
+            const byName = new Map();
+            const byCode = new Map();
+            const byId = new Map();
+            if (Array.isArray(agencies)) {
+                for (let i = 0; i < agencies.length; i++) {
+                    const a = agencies[i];
+                    if (!a) continue;
+                    if (a.name) byName.set(String(a.name).trim().toLowerCase(), a);
+                    if (a.code) byCode.set(String(a.code).trim().toLowerCase(), a);
+                    if (a.id) byId.set(String(a.id).trim().toLowerCase(), a);
+                }
+            }
+            _agIdxVersion = _agencyVersion;
+            _agIdxCache = { len: agencies.length, byName, byCode, byId, partial: new Map() };
+            return _agIdxCache;
+        }
+
+        // BÚSQUEDA O(1) DE AGENCIA POR NOMBRE, CÓDIGO O ID
         function findAgencyForEquipment(agencyRef) {
             if (!agencyRef || agencyRef === '-') return null;
             if (!Array.isArray(agencies) || agencies.length === 0) return null;
             const s = String(agencyRef).trim().toLowerCase();
-            return agencies.find(a => 
-                (a.name && a.name.trim().toLowerCase() === s) ||
-                (a.code && String(a.code).trim().toLowerCase() === s) ||
-                (a.id && String(a.id).trim().toLowerCase() === s)
-            ) || agencies.find(a => {
+            if (!s) return null;
+            const idx = getAgencyIndexes();
+            const direct = idx.byName.get(s) || idx.byCode.get(s) || idx.byId.get(s);
+            if (direct) return direct;
+            if (idx.partial.has(s)) return idx.partial.get(s);
+            let found = null;
+            for (let i = 0; i < agencies.length; i++) {
+                const a = agencies[i];
+                if (!a) continue;
                 const aName = (a.name || '').trim().toLowerCase();
                 const aCode = String(a.code || '').trim().toLowerCase();
-                return (aCode && s.includes(aCode)) || (aName && (s.includes(aName) || aName.includes(s)));
-            }) || null;
+                if ((aCode && s.includes(aCode)) || (aName && (s.includes(aName) || aName.includes(s)))) {
+                    found = a;
+                    break;
+                }
+            }
+            idx.partial.set(s, found);
+            return found;
         }
 
         // RESOLUCIÓN DE RECEPTOR EN TIEMPO REAL VINCULADA CON LA AGENCIA POS
@@ -5991,11 +6575,24 @@ service cloud.firestore {
 
             renderActiveFiltersBanner(filtered.length);
 
+            if (!_invInitialDone && inventory.length === 0 && getActiveInventoryFilters().length === 0) {
+                emptyMsg.classList.add('hidden');
+                const pagEl = document.getElementById('inventoryPagination');
+                if (pagEl) pagEl.classList.add('hidden');
+                renderTableSkeleton('inventoryTableBody', 9, 6);
+                return;
+            }
+
+            renderPaginationControls(filtered.length, 'inventory', 'renderInventoryTable');
+
             if (filtered.length === 0) {
                 emptyMsg.classList.remove('hidden');
             } else {
                 emptyMsg.classList.add('hidden');
-                filtered.forEach(item => {
+                const { start, end } = getPaginationSlice(filtered.length, 'inventory');
+                const pageItems = filtered.slice(start, end);
+                const frag = document.createDocumentFragment();
+                pageItems.forEach(item => {
                     const tr = document.createElement('tr');
                     tr.className = 'hover:bg-slate-50 transition border-b border-slate-100 text-xs sm:text-sm';
 
@@ -6156,8 +6753,9 @@ service cloud.firestore {
                         </td>
                         <td class="px-3.5 py-2.5 text-right">${actionsHtml}</td>
                     `;
-                    tbody.appendChild(tr);
+                    frag.appendChild(tr);
                 });
+                tbody.appendChild(frag);
             }
         }
 
@@ -6166,6 +6764,7 @@ service cloud.firestore {
             const input = document.getElementById('agencySearchInput');
             if (input) {
                 input.value = '';
+                if (pagination.agencies) pagination.agencies.currentPage = 1;
                 renderAgenciesTable();
             }
         }
@@ -6177,9 +6776,29 @@ service cloud.firestore {
             if (!tbody) return;
             tbody.innerHTML = '';
 
+            if (!_agenciesLoaded && agencies.length === 0) {
+                if (emptyMsg) emptyMsg.classList.add('hidden');
+                const pagEl = document.getElementById('agenciesPagination');
+                if (pagEl) pagEl.classList.add('hidden');
+                if (countEl) countEl.innerText = 'Cargando...';
+                renderTableSkeleton('agenciesTableBody', 8, 6);
+                return;
+            }
+
             if (typeof isAgencyDeleted === 'function') {
                 agencies = agencies.filter(a => !isAgencyDeleted(a.id, a.code, a.name));
             }
+
+            // Pre-indexar equipos asignados por agencia en una sola pasada O(N)
+            const assignedCountByAg = new Map();
+            const assignedHoldersByAg = new Map();
+            inventory.forEach(item => {
+                if (!item || !item.agency || item.agency === '-' || !isAssigned(item.status)) return;
+                const k = String(item.agency).trim();
+                assignedCountByAg.set(k, (assignedCountByAg.get(k) || 0) + 1);
+                if (!assignedHoldersByAg.has(k)) assignedHoldersByAg.set(k, []);
+                if (item.receptor || item.owner) assignedHoldersByAg.get(k).push(`${item.receptor || ''} ${item.owner || ''}`);
+            });
 
             const query = (document.getElementById('agencySearchInput')?.value || '').toLowerCase().trim();
             const receptorFilter = (document.getElementById('agencyReceptorFilter')?.value || '').toLowerCase().trim();
@@ -6196,18 +6815,16 @@ service cloud.firestore {
                 const ownerStr = (ag.owner || '').toLowerCase();
                 const phoneStr = (ag.phone || '').toLowerCase();
                 const supervisorStr = (ag.supervisor || '').toLowerCase();
+                const holdersList = assignedHoldersByAg.get(String(ag.name || '').trim());
+                const assignedReceptors = holdersList ? holdersList.join(' ').toLowerCase() : '';
 
-                // Search through assigned equipment receptors & owners for this agency
-                const assignedReceptors = inventory.filter(i => i.agency === ag.name && isAssigned(i.status))
-                    .map(i => `${i.receptor} ${i.owner}`).join(' ').toLowerCase();
-
-                return codeStr.includes(query) || 
-                       nameStr.includes(query) || 
-                       zoneStr.includes(query) || 
-                       addressStr.includes(query) || 
-                       ownerStr.includes(query) || 
-                       phoneStr.includes(query) || 
-                       supervisorStr.includes(query) || 
+                return codeStr.includes(query) ||
+                       nameStr.includes(query) ||
+                       zoneStr.includes(query) ||
+                       addressStr.includes(query) ||
+                       ownerStr.includes(query) ||
+                       phoneStr.includes(query) ||
+                       supervisorStr.includes(query) ||
                        assignedReceptors.includes(query);
             });
 
@@ -6215,15 +6832,20 @@ service cloud.firestore {
                 countEl.innerText = `${filteredAgencies.length} de ${agencies.length} agencia(s)`;
             }
 
+            renderPaginationControls(filteredAgencies.length, 'agencies', 'renderAgenciesTable');
+
             if (filteredAgencies.length === 0) {
                 if (emptyMsg) emptyMsg.classList.remove('hidden');
                 return;
             }
 
             if (emptyMsg) emptyMsg.classList.add('hidden');
+            const { start, end } = getPaginationSlice(filteredAgencies.length, 'agencies');
+            const pageAgencies = filteredAgencies.slice(start, end);
+            const frag = document.createDocumentFragment();
 
-            filteredAgencies.forEach(ag => {
-                const assignedEquip = inventory.filter(i => i.agency === ag.name && isAssigned(i.status));
+            pageAgencies.forEach(ag => {
+                const assignedLen = assignedCountByAg.get(String(ag.name || '').trim()) || 0;
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50 transition border-b border-slate-100 text-xs sm:text-sm';
 
@@ -6257,8 +6879,8 @@ service cloud.firestore {
                     <td class="px-3.5 py-2.5 font-medium text-slate-800">${ag.owner}</td>
                     <td class="px-3.5 py-2.5 text-slate-500 font-mono">${ag.phone || '-'}</td>
                     <td class="px-3.5 py-2.5">
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${assignedEquip.length > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
-                            ${assignedEquip.length} equipo(s)
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${assignedLen > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+                            ${assignedLen} equipo(s)
                         </span>
                     </td>
                     <td class="px-3.5 py-2.5 text-right space-x-0.5 sm:space-x-1">
@@ -6279,8 +6901,9 @@ service cloud.firestore {
                         ` : ''}
                     </td>
                 `;
-                tbody.appendChild(tr);
+                frag.appendChild(tr);
             });
+            tbody.appendChild(frag);
         }
 
 
@@ -6312,21 +6935,140 @@ service cloud.firestore {
             if (currentVal) sel.value = currentVal;
         }
 
+        let _lastMovUserFilterVer = -1;
+        let _movRenderToken = 0;
+
+        function updateMovementsHistoryBanner(loadingFull = false) {
+            const box = document.getElementById('movementsHistoryBanner');
+            if (!box) return;
+            if (loadingFull || _movementsFullPromise) {
+                box.style.display = 'block';
+                box.innerHTML = `<div class="flex items-center gap-2 text-xs font-semibold text-blue-900">
+                    <i class="fa-solid fa-circle-notch fa-spin text-blue-600"></i>
+                    <span>Cargando historial completo desde la nube para búsquedas y consulta histórica...</span>
+                </div>`;
+                return;
+            }
+            if (_movementsMode === 'recent50') {
+                const totalTxt = (_serverMovCount && _serverMovCount > movements.length) ? ` de ${_serverMovCount} totales en la nube` : '';
+                box.style.display = 'flex';
+                box.style.flexWrap = 'wrap';
+                box.style.alignItems = 'center';
+                box.style.justifyContent = 'space-between';
+                box.style.gap = '8px';
+                box.innerHTML = `<span class="text-xs font-semibold text-blue-900"><i class="fa-solid fa-bolt text-blue-600 mr-1"></i>Mostrando los últimos ${movements.length} movimientos recientes${totalTxt} para arranque rápido.</span>
+                    <button type="button" onclick="ensureFullMovementsLoaded()" class="px-3 py-1 text-xs font-bold rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-clock-rotate-left mr-1"></i>Cargar historial completo
+                    </button>`;
+            } else {
+                box.style.display = 'none';
+                box.innerHTML = '';
+            }
+        }
+
+        function buildMovementRowEl(mov, agByName) {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-slate-50 transition border-b border-slate-100 text-xs';
+
+            const hasSig = mov.signature ? `<span class="text-emerald-600 font-semibold flex items-center space-x-1"><i class="fa-solid fa-signature"></i> <span>Firmado</span></span>` : `<span class="text-slate-400">Sin firma</span>`;
+
+            let equipText = '';
+            if (mov.items && mov.items.length > 0) {
+                equipText = mov.items.map(it => {
+                    const bm = it.brandModel && it.brandModel !== 'undefined undefined' ? ` - ${it.brandModel}` : '';
+                    return `<span class="font-semibold text-slate-900">${it.type}</span>${bm} <span class="font-mono text-blue-700 font-bold">(${it.serial})</span>`;
+                }).join('<br>');
+            } else if (mov.equipType || mov.equipSerial) {
+                equipText = `<span class="font-semibold text-slate-900">${mov.equipType || 'Registro'}</span> <span class="font-mono text-slate-700">(${mov.equipSerial || '-'})</span>`;
+            } else if (mov.agency && mov.agency !== '-' && mov.agency !== 'Sistema Central') {
+                equipText = `<span class="font-semibold text-slate-700">${mov.type}: ${mov.agency}</span>`;
+            } else {
+                equipText = `<span class="text-slate-500 italic">${mov.obs ? mov.obs.slice(0, 60) : 'Acción Administrativa'}</span>`;
+            }
+
+            let typeBadge = '';
+            const mType = (mov.type || '').toLowerCase();
+            if (mType.includes('confirmación de cambio') || mType.includes('confirmacion de cambio')) {
+                typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-orange-100 text-orange-800 border border-orange-300"><i class="fa-solid fa-arrows-rotate mr-1"></i>${mov.type}</span>`;
+            } else if (mType.includes('combo')) {
+                typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-boxes-packing mr-1"></i>${mov.type}</span>`;
+            } else if (mType.includes('salida') || mType.includes('despacho') || mType.includes('asignación') || mType.includes('asignaci')) {
+                typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>${mov.type}</span>`;
+            } else if (mType.includes('reingreso a mantenimiento')) {
+                typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-purple-100 text-purple-800"><i class="fa-solid fa-screwdriver-wrench mr-1"></i>${mov.type}</span>`;
+            } else if (mType.includes('entrada') || mType.includes('ingreso') || mType.includes('reingreso') || mType.includes('devolución') || mType.includes('devoluci')) {
+                typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-blue-100 text-blue-800"><i class="fa-solid fa-arrow-down-left-and-up-right-to-center mr-1"></i>${mov.type}</span>`;
+            } else if (mType.includes('mantenimiento') || mType.includes('taller')) {
+                typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-purple-100 text-purple-800"><i class="fa-solid fa-wrench mr-1"></i>${mov.type}</span>`;
+            } else if (mType.includes('eliminación') || mType.includes('eliminaci') || mType.includes('baja')) {
+                typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-rose-100 text-rose-800"><i class="fa-solid fa-trash-can mr-1"></i>${mov.type}</span>`;
+            } else if (mType.includes('edición') || mType.includes('edici') || mType.includes('modificaci')) {
+                typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-indigo-100 text-indigo-800"><i class="fa-solid fa-pen-to-square mr-1"></i>${mov.type}</span>`;
+            } else if (mType.includes('agencia') || mType.includes('receptor') || mType.includes('categoría') || mType.includes('usuario')) {
+                typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-teal-100 text-teal-800"><i class="fa-solid fa-clipboard-check mr-1"></i>${mov.type}</span>`;
+            } else {
+                typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-slate-100 text-slate-800">${mov.type}</span>`;
+            }
+
+            const isActaType = (mov.items && mov.items.length > 0) || mType.includes('salida') || mType.includes('despacho') || mType.includes('devoluci') || mType.includes('reingreso') || mType.includes('mantenimiento') || mType.includes('entrada');
+            const actionBtn = isActaType
+                ? `<div class="inline-flex items-center gap-1"><button onclick="viewReceipt('${mov.id}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 font-medium text-xs transition inline-flex items-center" title="Ver Comprobante / Acta Oficial"><i class="fa-solid fa-receipt mr-1 text-slate-500"></i> Acta</button><button onclick="openMovementDetails('${mov.id}')" class="p-1 text-indigo-600 hover:bg-indigo-50 rounded transition" title="Ver Detalle"><i class="fa-solid fa-circle-info"></i></button></div>`
+                : `<div class="inline-flex items-center gap-1"><button onclick="openMovementDetails('${mov.id}')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded border border-indigo-200 font-medium text-xs transition inline-flex items-center"><i class="fa-solid fa-circle-info mr-1 text-indigo-500"></i> Detalle</button><button onclick="viewReceipt('${mov.id}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 font-medium text-xs transition inline-flex items-center" title="Ver Acta"><i class="fa-solid fa-receipt"></i></button></div>`;
+
+            const agObj = mov.agency ? agByName.get(String(mov.agency).trim().toLowerCase()) : null;
+            const recName = (mov.receptor && mov.receptor !== '-') ? mov.receptor : (agObj && agObj.supervisor && agObj.supervisor !== '-' ? agObj.supervisor : '-');
+            const recHtml = recName !== '-'
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 shadow-xs"><i class="fa-solid fa-user-check text-[10px] text-teal-600"></i> ${recName}</span>`
+                : '<span class="text-slate-400 font-mono text-xs">-</span>';
+            const own = (mov.owner && mov.owner !== '-') ? mov.owner : (agObj && agObj.owner && agObj.owner !== '-' ? agObj.owner : '-');
+            const ownHtml = own !== '-' ? `<span>${own}</span>` : (mov.receptor && mov.receptor !== '-' ? mov.receptor : '<span class="text-slate-400 font-mono text-xs">-</span>');
+
+            tr.innerHTML = `
+                <td class="px-3.5 py-2.5 font-mono font-bold text-slate-800"><i class="fa-regular fa-clock text-slate-400 mr-1"></i>${mov.date}</td>
+                <td class="px-3.5 py-2.5">${typeBadge}${normalizeTransactionType(mov.transactionType) ? `<div class="text-[11px] font-semibold text-slate-700 mt-1">Movimiento: ${transactionTypeLabel(mov.transactionType)}</div>` : ''}</td>
+                <td class="px-3.5 py-2.5 font-medium text-slate-800">${equipText}</td>
+                <td class="px-3.5 py-2.5 font-semibold text-slate-800">${mov.agency || '-'}</td>
+                <td class="px-3.5 py-2.5">${recHtml}</td>
+                <td class="px-3.5 py-2.5 text-slate-700 font-medium">${ownHtml}</td>
+                <td class="px-3.5 py-2.5 text-slate-800 font-bold"><span class="inline-flex items-center px-2 py-0.5 rounded bg-indigo-50 text-indigo-900 border border-indigo-200 text-[11px]"><i class="fa-solid fa-user-shield text-[10px] text-indigo-600 mr-1.5"></i>${mov.user || 'SISTEMA'}</span></td>
+                <td class="px-3.5 py-2.5">${hasSig}</td>
+                <td class="px-3.5 py-2.5 text-right">${actionBtn}</td>
+            `;
+            return tr;
+        }
+
         function renderMovementsTable() {
             const tbody = document.getElementById('movementsTableBody');
             const emptyMsg = document.getElementById('noMovementsMsg');
             const countEl = document.getElementById('movementSearchCount');
             if (!tbody) return;
+            const myToken = ++_movRenderToken;
             tbody.innerHTML = '';
 
-            populateMovementUserFilter();
+            if (!_movementsLoaded && movements.length === 0) {
+                if (emptyMsg) emptyMsg.classList.add('hidden');
+                const pagEl = document.getElementById('movementsPagination');
+                if (pagEl) pagEl.classList.add('hidden');
+                if (countEl) countEl.innerText = 'Cargando...';
+                updateMovementsHistoryBanner(false);
+                renderTableSkeleton('movementsTableBody', 9, 6);
+                return;
+            }
 
+            updateMovementsHistoryBanner(false);
+
+            if (_lastMovUserFilterVer !== _movVersion) {
+                _lastMovUserFilterVer = _movVersion;
+                populateMovementUserFilter();
+            }
+
+            const agByName = getAgencyIndexes().byName;
             const query = (document.getElementById('movementSearchInput')?.value || '').toLowerCase().trim();
             const receptorFilter = (document.getElementById('movementReceptorFilter')?.value || '').toLowerCase().trim();
             const userFilter = (document.getElementById('movementUserFilter')?.value || '').toLowerCase().trim();
 
             const filteredMovs = movements.filter(mov => {
-                const agObj = mov.agency ? agencies.find(a => a.name === mov.agency) : null;
+                const agObj = mov.agency ? agByName.get(String(mov.agency).trim().toLowerCase()) : null;
                 const movRec = (mov.receptor && mov.receptor !== '-') ? mov.receptor : (agObj && agObj.supervisor && agObj.supervisor !== '-' ? agObj.supervisor : '');
 
                 if (receptorFilter && !movRec.toLowerCase().includes(receptorFilter)) {
@@ -6357,8 +7099,13 @@ service cloud.firestore {
             });
 
             if (countEl) {
-                countEl.innerText = `${filteredMovs.length} de ${movements.length} movimiento(s)`;
+                const suffix = (_movementsMode === 'recent50' && _serverMovCount && _serverMovCount > movements.length)
+                    ? ` (de ${_serverMovCount} en nube)`
+                    : '';
+                countEl.innerText = `${filteredMovs.length} de ${movements.length} movimiento(s)${suffix}`;
             }
+
+            renderPaginationControls(filteredMovs.length, 'movements', 'renderMovementsTable');
 
             if (filteredMovs.length === 0) {
                 if (emptyMsg) emptyMsg.classList.remove('hidden');
@@ -6366,91 +7113,42 @@ service cloud.firestore {
             }
 
             if (emptyMsg) emptyMsg.classList.add('hidden');
-            filteredMovs.slice().reverse().forEach(mov => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50 transition border-b border-slate-100 text-xs';
+            const totalFiltered = filteredMovs.length;
+            const { start, end } = getPaginationSlice(totalFiltered, 'movements');
+            const countToRender = end - start;
 
-                const hasSig = mov.signature ? `<span class="text-emerald-600 font-semibold flex items-center space-x-1"><i class="fa-solid fa-signature"></i> <span>Firmado</span></span>` : `<span class="text-slate-400">Sin firma</span>`;
+            // Recorrer del más reciente al más antiguo sin copiar todo el arreglo
+            const firstChunk = Math.min(countToRender, 100);
+            const frag = document.createDocumentFragment();
+            for (let k = 0; k < firstChunk; k++) {
+                const mov = filteredMovs[totalFiltered - 1 - (start + k)];
+                if (mov) frag.appendChild(buildMovementRowEl(mov, agByName));
+            }
+            tbody.appendChild(frag);
 
-                let equipText = '';
-                if (mov.items && mov.items.length > 0) {
-                    equipText = mov.items.map(it => {
-                        const bm = it.brandModel && it.brandModel !== 'undefined undefined' ? ` - ${it.brandModel}` : '';
-                        return `<span class="font-semibold text-slate-900">${it.type}</span>${bm} <span class="font-mono text-blue-700 font-bold">(${it.serial})</span>`;
-                    }).join('<br>');
-                } else if (mov.equipType || mov.equipSerial) {
-                    equipText = `<span class="font-semibold text-slate-900">${mov.equipType || 'Registro'}</span> <span class="font-mono text-slate-700">(${mov.equipSerial || '-'})</span>`;
-                } else if (mov.agency && mov.agency !== '-' && mov.agency !== 'Sistema Central') {
-                    equipText = `<span class="font-semibold text-slate-700">${mov.type}: ${mov.agency}</span>`;
-                } else {
-                    equipText = `<span class="text-slate-500 italic">${mov.obs ? mov.obs.slice(0, 60) : 'Acción Administrativa'}</span>`;
+            if (countToRender > firstChunk && typeof requestAnimationFrame === 'function') {
+                let offset = firstChunk;
+                const pump = () => {
+                    if (myToken !== _movRenderToken) return;
+                    const batchFrag = document.createDocumentFragment();
+                    const limitEnd = Math.min(offset + 350, countToRender);
+                    for (let k = offset; k < limitEnd; k++) {
+                        const mov = filteredMovs[totalFiltered - 1 - (start + k)];
+                        if (mov) batchFrag.appendChild(buildMovementRowEl(mov, agByName));
+                    }
+                    tbody.appendChild(batchFrag);
+                    offset = limitEnd;
+                    if (offset < countToRender) requestAnimationFrame(pump);
+                };
+                requestAnimationFrame(pump);
+            } else if (countToRender > firstChunk) {
+                const restFrag = document.createDocumentFragment();
+                for (let k = firstChunk; k < countToRender; k++) {
+                    const mov = filteredMovs[totalFiltered - 1 - (start + k)];
+                    if (mov) restFrag.appendChild(buildMovementRowEl(mov, agByName));
                 }
-
-                let typeBadge = '';
-                const mType = (mov.type || '').toLowerCase();
-                if (mType.includes('confirmación de cambio') || mType.includes('confirmacion de cambio')) {
-                    typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-orange-100 text-orange-800 border border-orange-300"><i class="fa-solid fa-arrows-rotate mr-1"></i>${mov.type}</span>`;
-                } else if (mType.includes('combo')) {
-                    typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-boxes-packing mr-1"></i>${mov.type}</span>`;
-                } else if (mType.includes('salida') || mType.includes('despacho') || mType.includes('asignación') || mType.includes('asignaci')) {
-                    typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>${mov.type}</span>`;
-                } else if (mType.includes('reingreso a mantenimiento')) {
-                    typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-purple-100 text-purple-800"><i class="fa-solid fa-screwdriver-wrench mr-1"></i>${mov.type}</span>`;
-                } else if (mType.includes('entrada') || mType.includes('ingreso') || mType.includes('reingreso') || mType.includes('devolución') || mType.includes('devoluci')) {
-                    typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-blue-100 text-blue-800"><i class="fa-solid fa-arrow-down-left-and-up-right-to-center mr-1"></i>${mov.type}</span>`;
-                } else if (mType.includes('mantenimiento') || mType.includes('taller')) {
-                    typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-purple-100 text-purple-800"><i class="fa-solid fa-wrench mr-1"></i>${mov.type}</span>`;
-                } else if (mType.includes('eliminación') || mType.includes('eliminaci') || mType.includes('baja')) {
-                    typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-rose-100 text-rose-800"><i class="fa-solid fa-trash-can mr-1"></i>${mov.type}</span>`;
-                } else if (mType.includes('edición') || mType.includes('edici') || mType.includes('modificaci')) {
-                    typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-indigo-100 text-indigo-800"><i class="fa-solid fa-pen-to-square mr-1"></i>${mov.type}</span>`;
-                } else if (mType.includes('agencia') || mType.includes('receptor') || mType.includes('categoría') || mType.includes('usuario')) {
-                    typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-teal-100 text-teal-800"><i class="fa-solid fa-clipboard-check mr-1"></i>${mov.type}</span>`;
-                } else {
-                    typeBadge = `<span class="px-2 py-0.5 rounded font-bold bg-slate-100 text-slate-800">${mov.type}</span>`;
-                }
-
-                const isActaType = (mov.items && mov.items.length > 0) || mType.includes('salida') || mType.includes('despacho') || mType.includes('devoluci') || mType.includes('reingreso') || mType.includes('mantenimiento') || mType.includes('entrada');
-                
-                const actionBtn = isActaType 
-                    ? `<div class="inline-flex items-center gap-1">
-                        <button onclick="viewReceipt('${mov.id}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 font-medium text-xs transition inline-flex items-center" title="Ver Comprobante / Acta Oficial"><i class="fa-solid fa-receipt mr-1 text-slate-500"></i> Acta</button>
-                        <button onclick="openMovementDetails('${mov.id}')" class="p-1 text-indigo-600 hover:bg-indigo-50 rounded transition" title="Ver Detalle"><i class="fa-solid fa-circle-info"></i></button>
-                       </div>`
-                    : `<div class="inline-flex items-center gap-1">
-                        <button onclick="openMovementDetails('${mov.id}')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded border border-indigo-200 font-medium text-xs transition inline-flex items-center"><i class="fa-solid fa-circle-info mr-1 text-indigo-500"></i> Detalle</button>
-                        <button onclick="viewReceipt('${mov.id}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 font-medium text-xs transition inline-flex items-center" title="Ver Acta"><i class="fa-solid fa-receipt"></i></button>
-                       </div>`;
-
-                tr.innerHTML = `
-                    <td class="px-3.5 py-2.5 font-mono font-bold text-slate-800"><i class="fa-regular fa-clock text-slate-400 mr-1"></i>${mov.date}</td>
-                    <td class="px-3.5 py-2.5">${typeBadge}${normalizeTransactionType(mov.transactionType) ? `<div class="text-[11px] font-semibold text-slate-700 mt-1">Movimiento: ${transactionTypeLabel(mov.transactionType)}</div>` : ''}</td>
-                    <td class="px-3.5 py-2.5 font-medium text-slate-800">${equipText}</td>
-                    <td class="px-3.5 py-2.5 font-semibold text-slate-800">${mov.agency || '-'}</td>
-                    <td class="px-3.5 py-2.5">
-                        ${(() => {
-                            const agObj = mov.agency ? agencies.find(a => a.name === mov.agency) : null;
-                            const recName = (mov.receptor && mov.receptor !== '-') ? mov.receptor : (agObj && agObj.supervisor && agObj.supervisor !== '-' ? agObj.supervisor : '-');
-                            return recName !== '-'
-                                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 shadow-xs"><i class="fa-solid fa-user-check text-[10px] text-teal-600"></i> ${recName}</span>`
-                                : '<span class="text-slate-400 font-mono text-xs">-</span>';
-                        })()}
-                    </td>
-                    <td class="px-3.5 py-2.5 text-slate-700 font-medium">
-                        ${(() => {
-                            const agObj = mov.agency ? agencies.find(a => a.name === mov.agency) : null;
-                            const own = (mov.owner && mov.owner !== '-') ? mov.owner : (agObj && agObj.owner && agObj.owner !== '-' ? agObj.owner : '-');
-                            return own !== '-' ? `<span>${own}</span>` : (mov.receptor && mov.receptor !== '-' ? mov.receptor : '<span class="text-slate-400 font-mono text-xs">-</span>');
-                        })()}
-                    </td>
-                    <td class="px-3.5 py-2.5 text-slate-800 font-bold"><span class="inline-flex items-center px-2 py-0.5 rounded bg-indigo-50 text-indigo-900 border border-indigo-200 text-[11px]"><i class="fa-solid fa-user-shield text-[10px] text-indigo-600 mr-1.5"></i>${mov.user || 'SISTEMA'}</span></td>
-                    <td class="px-3.5 py-2.5">${hasSig}</td>
-                    <td class="px-3.5 py-2.5 text-right">
-                        ${actionBtn}
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
+                tbody.appendChild(restFrag);
+            }
         }
 
 
@@ -6460,6 +7158,15 @@ service cloud.firestore {
             const countEl = document.getElementById('maintSearchCount');
             if (!tbody) return;
             tbody.innerHTML = '';
+
+            if (!_maintLoaded && maintenanceLog.length === 0) {
+                if (emptyMsg) emptyMsg.classList.add('hidden');
+                const pagEl = document.getElementById('maintenancePagination');
+                if (pagEl) pagEl.classList.add('hidden');
+                if (countEl) countEl.innerText = 'Cargando...';
+                renderTableSkeleton('maintenanceTableBody', 7, 5);
+                return;
+            }
 
             const query = (document.getElementById('maintSearchInput')?.value || '').toLowerCase().trim();
 
@@ -6482,6 +7189,8 @@ service cloud.firestore {
                 countEl.innerText = `${activeMaint.length} de ${totalInTaller} en taller`;
             }
 
+            renderPaginationControls(activeMaint.length, 'maintenance', 'renderMaintenanceTable');
+
             if (activeMaint.length === 0) {
                 if (emptyMsg) emptyMsg.classList.remove('hidden');
                 return;
@@ -6489,7 +7198,9 @@ service cloud.firestore {
 
             if (emptyMsg) emptyMsg.classList.add('hidden');
             const canResolveMaint = can('return_from_maint');
-            activeMaint.forEach(m => {
+            const { start, end } = getPaginationSlice(activeMaint.length, 'maintenance');
+            const frag = document.createDocumentFragment();
+            activeMaint.slice(start, end).forEach(m => {
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50 transition border-b border-slate-100 text-xs';
 
@@ -6511,8 +7222,9 @@ service cloud.firestore {
                     <td class="px-3.5 py-2.5"><span class="px-2 py-0.5 rounded font-bold bg-rose-100 text-rose-800">En Taller</span></td>
                     <td class="px-3.5 py-2.5 text-right">${maintBtn}</td>
                 `;
-                tbody.appendChild(tr);
+                frag.appendChild(tr);
             });
+            tbody.appendChild(frag);
         }
 
                 let targetAddDestination = 'warehouse'; // 'warehouse' or 'maintenance'
@@ -7100,8 +7812,9 @@ service cloud.firestore {
             );
         }
 
-        function openAddAgencyModal() {
+        async function openAddAgencyModal() {
             if (!checkPermission('register_agency', 'No tiene permisos para registrar agencias.')) return;
+            if (!_agenciesLoaded && window.db) { showToast('Cargando catálogo de agencias...', 'info'); await ensureAgenciesLoaded({ silent: true }); }
             populateTypeDropdowns();
             populateAgencyDropdowns();
             document.getElementById('editingAgencyId').value = '';
@@ -7219,19 +7932,22 @@ service cloud.firestore {
                         }
                     });
                     if (typeof movements !== 'undefined') {
-                        let movChanged = false;
-                        movements.forEach(mov => {
-                            if (mov.agency === oldName) {
-                                mov.agency = name;
-                                movChanged = true;
-                            
+                        const propagateRename = () => {
+                            let movChanged = false;
+                            movements.forEach(mov => {
+                                if (mov.agency === oldName) {
+                                    mov.agency = name;
+                                    movChanged = true;
                                     if (window.db) {
                                         window.setDoc(window.doc(window.db, "lotto_movements", mov.id), mov).catch(e => console.error(e));
                                     }
                                 }
-                        });
-                        if (movChanged && typeof persistMovementsSoon === 'function') {
-                            persistMovementsSoon();
+                            });
+                            if (movChanged && typeof persistMovementsSoon === 'function') persistMovementsSoon();
+                        };
+                        propagateRename();
+                        if (oldName !== name && _movementsMode !== 'full' && window.db) {
+                            ensureFullMovementsLoaded({ quietToast: true }).then(propagateRename);
                         }
                     }
 
@@ -7802,8 +8518,9 @@ service cloud.firestore {
         }
 
                 /* --- ASIGNAR SALIDA A AGENCIA / RECEPTOR --- */
-        function openDispatchModal(id) {
+        async function openDispatchModal(id) {
             if (!checkPermission('assign_single', 'No tiene permisos para asignar equipos.')) return;
+            if (!_agenciesLoaded && window.db) { showToast('Cargando agencias POS...', 'info'); await ensureAgenciesLoaded({ silent: true }); }
             const item = inventory.find(i => String(i.id) === String(id) || String(i.serial) === String(id));
             if (!item) {
                 showToast('Error: No se encontró el equipo seleccionado.', 'error');
@@ -8212,8 +8929,9 @@ service cloud.firestore {
             renderBatchEquipmentList('');
         }
 
-        function openBatchDispatchModal() {
+        async function openBatchDispatchModal() {
             if (!checkPermission('assign_combo', 'No tiene permisos para despachar Combo Kit.')) return;
+            if (!_agenciesLoaded && window.db) { showToast('Cargando agencias POS...', 'info'); await ensureAgenciesLoaded({ silent: true }); }
             
             const form = document.getElementById('batchDispatchForm');
             if (form) form.reset();
@@ -9095,8 +9813,9 @@ service cloud.firestore {
         }
 
 
-        function openMaintenanceModal(id) {
+        async function openMaintenanceModal(id) {
             if (!checkPermission('send_to_maint', 'No tiene permisos para enviar equipos a mantenimiento.')) return;
+            if (!_maintLoaded && window.db) await ensureMaintenanceLoaded();
             populateTypeDropdowns();
             populateAgencyDropdowns();
             const item = inventory.find(i => i.id === id);
@@ -9165,8 +9884,9 @@ service cloud.firestore {
             triggerStockToastAlerts([maintType]);
         }
 
-        function resolveMaintenance(maintId) {
+        async function resolveMaintenance(maintId) {
             if (!checkPermission('return_from_maint', 'No tiene permisos para retornar equipos de mantenimiento a depósito.')) return;
+            if (!_maintLoaded && window.db) await ensureMaintenanceLoaded();
             const maint = maintenanceLog.find(m => m.id === maintId);
             if (!maint) return;
 
@@ -9211,8 +9931,9 @@ service cloud.firestore {
             );
         }
 
-        function sendMaintenanceToWarehouse(equipId) {
+        async function sendMaintenanceToWarehouse(equipId) {
             if (!checkPermission('return_from_maint', 'No tiene permisos para enviar equipos de mantenimiento a depósito.')) return;
+            if (!_maintLoaded && window.db) await ensureMaintenanceLoaded();
             const item = inventory.find(i => i.id === equipId || (i.serial && normSerialKey(i.serial) === normSerialKey(equipId)));
             if (!item) {
                 showToast('Equipo no encontrado en el inventario.', 'error');
@@ -9913,8 +10634,14 @@ service cloud.firestore {
                 .replace(/'/g, '&apos;');
         }
 
-        function viewReceipt(movId) {
-            const mov = movements.find(m => m.id === movId);
+        async function viewReceipt(movId) {
+            let mov = movements.find(m => m.id === movId);
+            if (!mov && window.db && typeof window.getDoc === 'function') {
+                try {
+                    const snap = await window.getDoc(window.doc(window.db, "lotto_movements", String(movId)));
+                    if (snap.exists()) { mov = snap.data(); mergeMovementsInPlace([mov]); }
+                } catch (e) {}
+            }
             if (!mov) return;
             currentReceiptMovId = mov.id;
 
@@ -10962,8 +11689,14 @@ service cloud.firestore {
         }
 
                 /* --- MÓDULO DE DETALLES Y RESTAURACIÓN DE SEGURIDAD --- */
-        function openMovementDetails(movId) {
-            const mov = movements.find(m => m.id === movId);
+        async function openMovementDetails(movId) {
+            let mov = movements.find(m => m.id === movId);
+            if (!mov && window.db && typeof window.getDoc === 'function') {
+                try {
+                    const snap = await window.getDoc(window.doc(window.db, "lotto_movements", String(movId)));
+                    if (snap.exists()) { mov = snap.data(); mergeMovementsInPlace([mov]); }
+                } catch (e) {}
+            }
             if (!mov) return;
 
             document.getElementById('movDetId').innerText = `#${mov.id}`;
@@ -11027,7 +11760,11 @@ service cloud.firestore {
         }
 
         // 1. RESPALDO DE INVENTARIO (DEPÓSITO, ASIGNADO Y MANTENIMIENTO EN ORDEN DE EQUIPOS)
-        function exportExcelInventory(format = 'xlsx') {
+        async function exportExcelInventory(format = 'xlsx') {
+            if (typeof XLSX === 'undefined' && typeof window.loadLib === 'function') {
+                showToast('Preparando motor Excel...', 'info');
+                await window.loadLib('xlsx');
+            }
             if (!inventory || inventory.length === 0) {
                 showToast('No hay equipos registrados para respaldar.', 'warning');
                 return;
@@ -11110,7 +11847,15 @@ service cloud.firestore {
         }
 
         // 2. RESPALDO DE AGENCIAS CON LOS EQUIPOS ASIGNADOS
-        function exportExcelAgencies(format = 'xlsx') {
+        async function exportExcelAgencies(format = 'xlsx') {
+            if (typeof XLSX === 'undefined' && typeof window.loadLib === 'function') {
+                showToast('Preparando motor Excel...', 'info');
+                await window.loadLib('xlsx');
+            }
+            if (!_agenciesLoaded && window.db) {
+                showToast('Cargando catálogo de agencias para exportar...', 'info');
+                await ensureAgenciesLoaded({ silent: true });
+            }
             if (!agencies || agencies.length === 0) {
                 showToast('No hay agencias registradas para respaldar.', 'warning');
                 return;
@@ -11184,7 +11929,15 @@ service cloud.firestore {
         }
 
         // 3. RESPALDO GENERAL EN ORDEN CRONOLÓGICO
-        function exportExcelChronological(format = 'xlsx') {
+        async function exportExcelChronological(format = 'xlsx') {
+            if (typeof XLSX === 'undefined' && typeof window.loadLib === 'function') {
+                showToast('Preparando motor Excel...', 'info');
+                await window.loadLib('xlsx');
+            }
+            if (_movementsMode !== 'full' && window.db) {
+                showToast('Descargando historial completo para respaldo cronológico...', 'info');
+                await ensureFullMovementsLoaded({ quietToast: true });
+            }
             if (!movements || movements.length === 0) {
                 showToast('No hay movimientos registrados para respaldar.', 'warning');
                 return;
@@ -11237,7 +11990,15 @@ service cloud.firestore {
         }
 
         // COPIA DE SEGURIDAD DEL SISTEMA COMPLETO EN JSON
-        function exportJSONBackup() {
+        async function exportJSONBackup() {
+            if ((!_agenciesLoaded || _movementsMode !== 'full' || !_maintLoaded) && window.db) {
+                showToast('Recopilando todos los datos de la nube para respaldo completo...', 'info');
+                await Promise.all([
+                    ensureAgenciesLoaded({ silent: true }),
+                    ensureFullMovementsLoaded({ quietToast: true }),
+                    ensureMaintenanceLoaded()
+                ]);
+            }
             const data = {
                 inventory,
                 agencies,
@@ -11570,14 +12331,7 @@ service cloud.firestore {
         }
 
 
-        // Mandatory Startup Authentication Check
-        window.addEventListener('DOMContentLoaded', () => {
-            if (!isAuthenticated || !currentRole) {
-                openLoginModal(true);
-            } else {
-                updateRoleUI();
-            }
-        });
+        // Autenticación y arranque gestionados al instante por bootLoginFirst().
     </script>
 <script>
 /*!
@@ -12046,6 +12800,7 @@ service cloud.firestore {
     var mapa = {};
     getInventario().forEach(function (i) { mapa[String(i.id)] = i; });
     Array.prototype.forEach.call(tbody.rows, function (tr) {
+      if (tr.hasAttribute('data-skeleton')) return;
       var id = idDesdeBoton(tr, 'openTagModal');
       var item = id !== null ? mapa[id] : null;
       var res, agencia = item ? item.agency : '';
@@ -12065,6 +12820,7 @@ service cloud.firestore {
     getAgencias().forEach(function (a) { porId[String(a.id)] = a; });
     getInventario().forEach(function (i) { if (asignado(i.status)) asig[i.agency] = (asig[i.agency] || 0) + 1; });
     Array.prototype.forEach.call(tbody.rows, function (tr) {
+      if (tr.hasAttribute('data-skeleton')) return;
       var id = idDesdeBoton(tr, 'shareAgencyWhatsApp');
       var ag = id !== null ? porId[id] : null;
       var res;
