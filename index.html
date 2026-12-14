@@ -291,7 +291,7 @@ body.app-locked header,body.app-locked main{display:none!important}
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span class="hidden md:inline" id="cloudStatusText">Nube Conectada</span>
                 </button>
-                <button onclick="openBackupModal()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg text-xs font-medium border border-slate-700 transition flex items-center space-x-1.5 shrink-0 whitespace-nowrap" title="Respaldos y Datos">
+                <button id="btnBackupCenter" onclick="openBackupModal()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg text-xs font-medium border border-slate-700 transition flex items-center space-x-1.5 shrink-0 whitespace-nowrap" title="Respaldos y Datos (Solo Jefe Técnico / Desarrollador)">
                     <i class="fa-solid fa-database text-brand-400"></i>
                     <span>Respaldos</span>
                 </button>
@@ -2440,6 +2440,7 @@ body.app-locked header,body.app-locked main{display:none!important}
                         <option value="president">PRESIDENTE</option>
                         <option value="admin">ADMINISTRADOR</option>
                         <option value="tech_head">JEFE DE DEPARTAMENTO TÉCNICO</option>
+                        <option value="developer">DESARROLLADOR</option>
                         <option value="tech_it">TECNICO INFORMATICO</option>
                         <option value="tech_maintenance">TECNICO MANTENIMIENTO</option>
                         <option value="tech_inventory">TECNICO INVENTARIO</option>
@@ -2484,7 +2485,7 @@ body.app-locked header,body.app-locked main{display:none!important}
             <div class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1 text-xs">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl p-3">
                     <div>
-                        <p class="font-bold text-amber-900"><i class="fa-solid fa-shield-halved mr-1"></i> Panel Exclusivo: JEFE DE DEPARTAMENTO TÉCNICO</p>
+                        <p class="font-bold text-amber-900"><i class="fa-solid fa-shield-halved mr-1"></i> Panel Exclusivo: JEFE DE DEPARTAMENTO TÉCNICO y DESARROLLADOR</p>
                         <p class="text-[11px] text-amber-800">Agregue, edite o elimine usuarios, cambie contraseñas y configure permisos individuales.</p>
                     </div>
                     <button type="button" onclick="openUserEditorForm('')" class="px-3.5 py-2 bg-amber-700 hover:bg-amber-800 text-white font-bold rounded-lg shadow transition flex items-center space-x-1.5 shrink-0 cursor-pointer">
@@ -2761,12 +2762,12 @@ service cloud.firestore {
         let currentReceiptMovId = null;
 
         // ============================================================================
-        // SISTEMA DE AUTENTICACIÓN Y MATRIZ ESTRICTA DE PERMISOS (8 USUARIOS BASE)
+        // SISTEMA DE AUTENTICACIÓN Y MATRIZ ESTRICTA DE PERMISOS (9 USUARIOS BASE)
         // ============================================================================
         const ALL_PERMISSIONS_CATALOG = [
-            { id: 'register_equip', label: 'Registrar equipos nuevos (+ Nuevo Equipo / Importar Excel)' },
+            { id: 'register_equip', label: 'Registrar equipos nuevos (+ Nuevo Equipo)' },
             { id: 'edit_equip', label: 'Editar equipos existentes' },
-            { id: 'register_agency', label: 'Registrar nuevas agencias (+ Importar Excel Agencias)' },
+            { id: 'register_agency', label: 'Registrar nuevas agencias' },
             { id: 'edit_agency', label: 'Editar agencias existentes' },
             { id: 'register_receptor', label: 'Registrar nuevos receptores' },
             { id: 'edit_receptor', label: 'Editar receptores existentes' },
@@ -2778,7 +2779,7 @@ service cloud.firestore {
             { id: 'reingresar_equip', label: 'Reingresar equipos desde agencias (a Depósito o Mantenimiento; Oficina de Entrada solo a Mantenimiento)' },
             { id: 'confirm_cambio', label: 'Confirmar recepción de cambios (Reingresar cambio)' },
             { id: 'delete_records', label: 'Eliminar registros (equipos, agencias, receptores, categorías)' },
-            { id: 'manage_system', label: 'Configurar mínimos de stock / Sincronizar nube / Restaurar respaldos' },
+            { id: 'manage_system', label: 'Configurar mínimos de stock / Sincronizar nube' },
             { id: 'manage_users', label: 'Administrar usuarios, contraseñas y permisos' }
         ];
 
@@ -2801,6 +2802,14 @@ service cloud.firestore {
                 name: 'JEFE DE DEPARTAMENTO TÉCNICO',
                 password: 'osrovzlo',
                 roleName: 'JEFE DE DEPARTAMENTO TÉCNICO (ACCESO TOTAL)',
+                isProtected: true,
+                isFullAdmin: true,
+                permissions: [...ALL_PERMISSION_IDS]
+            },
+            developer: {
+                name: 'DESARROLLADOR',
+                password: 'osrovzlo2026',
+                roleName: 'DESARROLLADOR (ACCESO TOTAL)',
                 isProtected: true,
                 isFullAdmin: true,
                 permissions: [...ALL_PERMISSION_IDS]
@@ -2848,7 +2857,7 @@ service cloud.firestore {
                 Object.keys(rawMap).forEach(k => {
                     const incoming = rawMap[k];
                     if (!incoming || typeof incoming !== 'object') return;
-                    if (incoming.deleted && k !== 'tech_head') {
+                    if (incoming.deleted && k !== 'tech_head' && k !== 'developer') {
                         delete merged[k];
                         return;
                     }
@@ -2874,13 +2883,16 @@ service cloud.firestore {
                     }
                 });
             }
-            // Enforce protection on tech_head (JEFE DE DEPARTAMENTO TÉCNICO)
-            if (!merged.tech_head) {
-                merged.tech_head = JSON.parse(JSON.stringify(defaultUserCredentials.tech_head));
-            }
-            merged.tech_head.isProtected = true;
-            merged.tech_head.isFullAdmin = true;
-            merged.tech_head.permissions = [...ALL_PERMISSION_IDS];
+            // Enforce protection on tech_head (JEFE DE DEPARTAMENTO TÉCNICO) and developer (DESARROLLADOR)
+            ['tech_head', 'developer'].forEach(superKey => {
+                if (!merged[superKey]) {
+                    merged[superKey] = JSON.parse(JSON.stringify(defaultUserCredentials[superKey]));
+                }
+                merged[superKey].deleted = false;
+                merged[superKey].isProtected = true;
+                merged[superKey].isFullAdmin = true;
+                merged[superKey].permissions = [...ALL_PERMISSION_IDS];
+            });
             return merged;
         }
 
@@ -2907,17 +2919,34 @@ service cloud.firestore {
             return userCredentials[currentRole] || null;
         }
 
+        function isProtectedSuperRoleKey(roleKey) {
+            return roleKey === 'tech_head' || roleKey === 'developer';
+        }
+
+        function canAccessBackups() {
+            if (!isAuthenticated || !currentRole) return false;
+            if (isProtectedSuperRoleKey(currentRole)) return true;
+            const u = getCurrentUserObj();
+            return Boolean(u && u.isProtected && u.isFullAdmin);
+        }
+
+        function requireBackupAccess(customMsg) {
+            if (canAccessBackups()) return true;
+            showToast(customMsg || 'Acceso restringido: Solo el JEFE DE DEPARTAMENTO TÉCNICO o DESARROLLADOR pueden usar los respaldos, Excel o JSON.', 'error');
+            return false;
+        }
+
         function can(perm) {
             const u = getCurrentUserObj();
             if (!u) return false;
-            if (currentRole === 'tech_head' || u.isFullAdmin) return true;
+            if (isProtectedSuperRoleKey(currentRole) || u.isFullAdmin) return true;
             return Array.isArray(u.permissions) && u.permissions.includes(perm);
         }
 
         function isReadOnlyUser() {
             const u = getCurrentUserObj();
             if (!u) return true;
-            if (currentRole === 'tech_head' || u.isFullAdmin) return false;
+            if (isProtectedSuperRoleKey(currentRole) || u.isFullAdmin) return false;
             return !Array.isArray(u.permissions) || u.permissions.length === 0;
         }
 
@@ -4294,12 +4323,16 @@ service cloud.firestore {
         function applySystemUsersSnapshot(docSnap) {
             updateCloudStatusUI('connected');
             if (docSnap && docSnap.exists() && docSnap.data() && docSnap.data().data) {
-                userCredentials = normalizeUsersMap(docSnap.data().data);
+                const rawCloudUsers = docSnap.data().data;
+                userCredentials = normalizeUsersMap(rawCloudUsers);
                 try { localStorage.setItem('lotto_system_users_v3', JSON.stringify(userCredentials)); } catch (e) {}
                 populateLoginUsersDropdown();
                 if (isAuthenticated && currentRole) {
                     if (!userCredentials[currentRole]) handleLogout();
                     else if (typeof updateHeaderAndButtonsForRole === 'function') updateHeaderAndButtonsForRole();
+                    if (!rawCloudUsers.developer && canAccessBackups() && window.db) {
+                        persistSystemUsers(true);
+                    }
                 }
             } else if (docSnap && !docSnap.exists() && window.db) {
                 persistSystemUsers(true);
@@ -5050,9 +5083,11 @@ service cloud.firestore {
             const roleBadge = document.getElementById('roleBadge');
             const roleBadgeMobile = document.getElementById('roleBadgeMobile');
             const activeUserName = document.getElementById('activeUserName');
+            const btnBackupCenter = document.getElementById('btnBackupCenter');
             const btnAdd = document.getElementById('btnAddEquipment');
             const btnBatch = document.getElementById('btnBatchDispatch');
             const btnImportExcel = document.getElementById('btnImportExcel');
+            const btnExportCSV = document.getElementById('btnExport');
             const btnImportAgenciesExcel = document.getElementById('btnImportAgenciesExcel');
             const btnAddAgency = document.getElementById('btnAddAgency');
             const btnManageTypes = document.getElementById('btnManageTypes');
@@ -5067,7 +5102,7 @@ service cloud.firestore {
             let badgeClass = 'hidden sm:inline-flex px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-500/20 text-slate-300 border border-slate-500/30';
             if (currentRole === 'president' || currentRole === 'admin' || isReadOnlyUser()) {
                 badgeClass = 'hidden sm:inline-flex px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30';
-            } else if (currentRole === 'tech_head' || creds.isFullAdmin) {
+            } else if (isProtectedSuperRoleKey(currentRole) || creds.isFullAdmin) {
                 badgeClass = 'hidden sm:inline-flex px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
             } else if (currentRole === 'tech_it' || currentRole === 'tech_inventory') {
                 badgeClass = 'hidden sm:inline-flex px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30';
@@ -5089,38 +5124,52 @@ service cloud.firestore {
             const canReceptors = can('register_receptor') || can('edit_receptor') || can('delete_records');
             const canCategories = can('manage_categories');
             const canImportEquip = can('register_equip');
+            const canBackups = canAccessBackups();
 
+            if (btnBackupCenter) btnBackupCenter.style.display = canBackups ? 'flex' : 'none';
             if (btnAdd) btnAdd.style.display = canImportEquip ? 'flex' : 'none';
             if (btnBatch) btnBatch.style.display = can('assign_combo') ? 'flex' : 'none';
-            if (btnImportExcel) btnImportExcel.style.display = canImportEquip ? 'flex' : 'none';
+            if (btnImportExcel) btnImportExcel.style.display = canBackups ? 'flex' : 'none';
+            if (btnExportCSV) btnExportCSV.style.display = canBackups ? 'flex' : 'none';
             if (btnSyncAgenciesCloud) btnSyncAgenciesCloud.style.display = can('manage_system') ? 'flex' : 'none';
-            if (btnExportAgencies) btnExportAgencies.style.display = 'flex';
-            if (btnImportAgenciesExcel) btnImportAgenciesExcel.style.display = can('register_agency') ? 'flex' : 'none';
+            if (btnExportAgencies) btnExportAgencies.style.display = canBackups ? 'flex' : 'none';
+            if (btnImportAgenciesExcel) btnImportAgenciesExcel.style.display = canBackups ? 'flex' : 'none';
             if (btnAddAgency) btnAddAgency.style.display = can('register_agency') ? 'flex' : 'none';
             if (btnManageTypes) btnManageTypes.style.display = canCategories ? 'flex' : 'none';
             if (btnManageReceptors) btnManageReceptors.style.display = canReceptors ? 'flex' : 'none';
             if (btnManagePasswords) btnManagePasswords.style.display = can('manage_users') ? 'flex' : 'none';
 
             const divider = document.getElementById('inventoryToolsDivider');
-            if (divider) divider.style.display = (canReceptors || canCategories) ? 'block' : 'none';
+            if (divider) divider.style.display = ((canReceptors || canCategories) && canBackups) ? 'block' : 'none';
 
+            const toolsWrap = document.getElementById('inventoryToolsDropdownWrap');
             const toolsToggle = document.getElementById('btnInventoryToolsToggle');
             const toolsLabel = document.getElementById('btnInventoryToolsLabel');
             const toolsIcon = document.getElementById('btnInventoryToolsIcon');
             const toolsCaret = document.getElementById('btnInventoryToolsCaret');
-            const hasDropdownItems = canReceptors || canCategories || canImportEquip;
-            if (toolsToggle && toolsLabel && toolsIcon && toolsCaret) {
-                if (hasDropdownItems) {
+            const hasCatalogs = canReceptors || canCategories;
+
+            if (toolsWrap) {
+                toolsWrap.style.display = (hasCatalogs || canBackups) ? 'block' : 'none';
+            }
+            if (!hasCatalogs && !canBackups) {
+                closeInventoryToolsMenu();
+            } else if (toolsToggle && toolsLabel && toolsIcon && toolsCaret) {
+                if (hasCatalogs && canBackups) {
                     toolsLabel.innerText = 'Catálogos y Excel';
                     toolsIcon.className = 'fa-solid fa-sliders text-slate-500';
                     toolsCaret.style.display = 'inline-block';
                     toolsToggle.setAttribute('data-mode', 'menu');
+                } else if (hasCatalogs) {
+                    toolsLabel.innerText = 'Catálogos';
+                    toolsIcon.className = 'fa-solid fa-sliders text-slate-500';
+                    toolsCaret.style.display = 'inline-block';
+                    toolsToggle.setAttribute('data-mode', 'menu');
                 } else {
-                    toolsLabel.innerText = 'Exportar CSV';
-                    toolsIcon.className = 'fa-solid fa-file-csv text-slate-500';
-                    toolsCaret.style.display = 'none';
-                    toolsToggle.setAttribute('data-mode', 'export');
-                    closeInventoryToolsMenu();
+                    toolsLabel.innerText = 'Excel y CSV';
+                    toolsIcon.className = 'fa-solid fa-file-excel text-emerald-600';
+                    toolsCaret.style.display = 'inline-block';
+                    toolsToggle.setAttribute('data-mode', 'menu');
                 }
             }
 
@@ -5263,7 +5312,7 @@ service cloud.firestore {
         // GESTIÓN DE USUARIOS, CONTRASEÑAS Y PERMISOS (JEFE DE DEPARTAMENTO TÉCNICO)
         // =========================================================================
         function describeUserPermissions(u, key) {
-            if (key === 'tech_head' || u.isFullAdmin) return 'ACCESO TOTAL (Todos los permisos + Gestión de Usuarios)';
+            if (isProtectedSuperRoleKey(key) || u.isFullAdmin) return 'ACCESO TOTAL (Todos los permisos + Gestión de Usuarios + Respaldos)';
             if (!Array.isArray(u.permissions) || u.permissions.length === 0) return 'SOLO VER (Modo Lectura / Auditoría)';
             const labels = u.permissions.map(pId => {
                 const found = ALL_PERMISSIONS_CATALOG.find(c => c.id === pId);
@@ -5273,7 +5322,7 @@ service cloud.firestore {
         }
 
         function openManageUsersModal() {
-            if (!checkPermission('manage_users', 'Solo el JEFE DE DEPARTAMENTO TÉCNICO puede gestionar usuarios y permisos.')) return;
+            if (!checkPermission('manage_users', 'Solo el JEFE DE DEPARTAMENTO TÉCNICO o DESARROLLADOR pueden gestionar usuarios y permisos.')) return;
             cancelUserEditorForm();
             renderUsersManagementList();
             document.getElementById('manageUsersModal').classList.remove('hidden');
@@ -5290,7 +5339,7 @@ service cloud.firestore {
 
             keys.forEach(key => {
                 const u = userCredentials[key];
-                const isProtected = key === 'tech_head' || u.isProtected;
+                const isProtected = isProtectedSuperRoleKey(key) || u.isProtected;
                 const permSummary = describeUserPermissions(u, key);
 
                 const row = document.createElement('div');
@@ -5355,7 +5404,7 @@ service cloud.firestore {
             else if (preset === 'full') perms = [...ALL_PERMISSION_IDS];
 
             const editingKey = document.getElementById('editingUserKey')?.value || '';
-            renderPermissionCheckboxes(perms, editingKey === 'tech_head');
+            renderPermissionCheckboxes(perms, isProtectedSuperRoleKey(editingKey));
         }
 
         function openUserEditorForm(userKey = '') {
@@ -5372,7 +5421,7 @@ service cloud.firestore {
                 title.innerText = `Editar Usuario: ${u.name}`;
                 nameInput.value = u.name;
                 pwdInput.value = u.password;
-                renderPermissionCheckboxes(u.permissions || [], userKey === 'tech_head');
+                renderPermissionCheckboxes(u.permissions || [], isProtectedSuperRoleKey(userKey));
             } else {
                 keyInput.value = '';
                 title.innerText = 'Registrar Nuevo Usuario';
@@ -5411,11 +5460,12 @@ service cloud.firestore {
             }
 
             let selectedPerms = Array.from(document.querySelectorAll('input[name="userPermCheck"]:checked')).map(cb => cb.value);
-            if (existingKey === 'tech_head') {
+            const isSuperKey = isProtectedSuperRoleKey(existingKey);
+            if (isSuperKey) {
                 selectedPerms = [...ALL_PERMISSION_IDS];
             }
 
-            const roleLabel = (existingKey === 'tech_head' || selectedPerms.length === ALL_PERMISSION_IDS.length)
+            const roleLabel = (isSuperKey || selectedPerms.length === ALL_PERMISSION_IDS.length)
                 ? `${rawName} (ACCESO TOTAL)`
                 : (selectedPerms.length === 0 ? `${rawName} (SOLO VER)` : `${rawName} (ACCESO LIMITADO)`);
 
@@ -5427,8 +5477,8 @@ service cloud.firestore {
                 name: rawName,
                 password: rawPwd,
                 roleName: roleLabel,
-                isProtected: targetKey === 'tech_head',
-                isFullAdmin: targetKey === 'tech_head' || selectedPerms.length === ALL_PERMISSION_IDS.length,
+                isProtected: isProtectedSuperRoleKey(targetKey),
+                isFullAdmin: isProtectedSuperRoleKey(targetKey) || selectedPerms.length === ALL_PERMISSION_IDS.length,
                 permissions: selectedPerms
             };
 
@@ -5460,8 +5510,8 @@ service cloud.firestore {
 
         function deleteSystemUser(userKey) {
             if (!checkPermission('manage_users')) return;
-            if (userKey === 'tech_head' || userCredentials[userKey]?.isProtected) {
-                showToast('El usuario JEFE DE DEPARTAMENTO TÉCNICO está protegido y no puede eliminarse.', 'error');
+            if (isProtectedSuperRoleKey(userKey) || userCredentials[userKey]?.isProtected) {
+                showToast('Este usuario de administración principal está protegido y no puede eliminarse.', 'error');
                 return;
             }
             const target = userCredentials[userKey];
@@ -5509,6 +5559,7 @@ service cloud.firestore {
             if (e) e.stopPropagation();
             const toggleBtn = document.getElementById('btnInventoryToolsToggle');
             if (toggleBtn && toggleBtn.getAttribute('data-mode') === 'export') {
+                if (!requireBackupAccess()) return;
                 exportData();
                 return;
             }
@@ -9300,7 +9351,7 @@ service cloud.firestore {
         parsedExcelRows = [];
 
         function openExcelImportModal() {
-            if (!checkPermission('register_equip', 'No tiene permisos para importar inventario desde Excel.')) return;
+            if (!requireBackupAccess('Solo el JEFE DE DEPARTAMENTO TÉCNICO o DESARROLLADOR pueden importar inventario desde Excel.')) return;
 
             document.getElementById('excelFileInput').value = '';
             document.getElementById('excelFileName').innerText = 'Ningún archivo seleccionado';
@@ -9317,6 +9368,7 @@ service cloud.firestore {
         }
 
         function downloadSampleExcel() {
+            if (!requireBackupAccess()) return;
             const sampleData = [
                 {
                     "Tipo": "Laptop",
@@ -9375,6 +9427,7 @@ service cloud.firestore {
         }
 
         function handleExcelFileSelect(e) {
+            if (!requireBackupAccess()) { if (e && e.target) e.target.value = ''; return; }
             const file = e.target.files[0];
             if (!file) return;
 
@@ -9533,7 +9586,7 @@ service cloud.firestore {
         }
 
         function executeExcelImport() {
-            if (!checkPermission('register_equip', 'No tiene permisos para importar inventario desde Excel.')) return;
+            if (!requireBackupAccess('Solo el JEFE DE DEPARTAMENTO TÉCNICO o DESARROLLADOR pueden importar inventario desde Excel.')) return;
             if (parsedExcelRows.length === 0) return;
 
             let addedCount = 0;
@@ -9643,7 +9696,7 @@ service cloud.firestore {
                 let parsedAgenciesExcelRows = [];
 
         function openAgenciesExcelImportModal() {
-            if (!checkPermission('register_agency', 'No tiene permisos para importar agencias desde Excel.')) return;
+            if (!requireBackupAccess('Solo el JEFE DE DEPARTAMENTO TÉCNICO o DESARROLLADOR pueden importar agencias desde Excel.')) return;
             populateTypeDropdowns();
             populateAgencyDropdowns();
 
@@ -9662,6 +9715,7 @@ service cloud.firestore {
         
 
         function downloadSampleAgenciesExcel() {
+            if (!requireBackupAccess()) return;
             const sampleData = [
                 { "Código": "AG-101", "Nombre Agencia": "Agencia Lotería El Trébol #01", "Ubicación/Dirección": "Av. Principal #45, Sector Centro", "Dueño/Responsable": "Carlos Ramos", "Teléfono": "0414-1234567", "Supervisor": "Marcos Ruiz", "Zona": "Zona Central" },
                 { "Código": "AG-102", "Nombre Agencia": "Agencia Lotería La Suerte #12", "Ubicación/Dirección": "Calle 10 C.C. Plaza Local 4", "Dueño/Responsable": "María Fernández", "Teléfono": "0412-9876543", "Supervisor": "Marcos Ruiz", "Zona": "Zona Norte" },
@@ -9675,6 +9729,7 @@ service cloud.firestore {
         }
 
         function handleAgenciesExcelFileSelect(e) {
+            if (!requireBackupAccess()) { if (e && e.target) e.target.value = ''; return; }
             const file = e.target.files[0];
             if (!file) return;
 
@@ -9772,7 +9827,7 @@ service cloud.firestore {
         }
 
                 function executeAgenciesExcelImport() {
-            if (!checkPermission('register_agency', 'No tiene permisos para importar agencias desde Excel.')) return;
+            if (!requireBackupAccess('Solo el JEFE DE DEPARTAMENTO TÉCNICO o DESARROLLADOR pueden importar agencias desde Excel.')) return;
             if (parsedAgenciesExcelRows.length === 0) return;
 
             let addedCount = 0;
@@ -11711,7 +11766,7 @@ service cloud.firestore {
         }
 
         function restoreEmbeddedBackup() {
-            if (!checkPermission('manage_system', 'Solo el JEFE DE DEPARTAMENTO TÉCNICO puede restaurar respaldos.')) return;
+            if (!requireBackupAccess('Solo el JEFE DE DEPARTAMENTO TÉCNICO o DESARROLLADOR pueden restaurar respaldos.')) return;
             if (!initialInventory.length && !initialAgencies.length) {
                 showToast('Esta versión no incluye una base de datos embebida. Use "Importar respaldo JSON" con su archivo.', 'warning');
                 return;
@@ -11748,6 +11803,7 @@ service cloud.firestore {
 
         /* --- MÓDULO DE RESPALDOS Y EXPORTACIÓN INDEPENDIENTE EN EXCEL (.XLSX / .XLS) --- */
         function openBackupModal() {
+            if (!requireBackupAccess()) return;
             document.getElementById('backupModal').classList.remove('hidden');
         }
 
@@ -11761,6 +11817,7 @@ service cloud.firestore {
 
         // 1. RESPALDO DE INVENTARIO (DEPÓSITO, ASIGNADO Y MANTENIMIENTO EN ORDEN DE EQUIPOS)
         async function exportExcelInventory(format = 'xlsx') {
+            if (!requireBackupAccess()) return;
             if (typeof XLSX === 'undefined' && typeof window.loadLib === 'function') {
                 showToast('Preparando motor Excel...', 'info');
                 await window.loadLib('xlsx');
@@ -11848,6 +11905,7 @@ service cloud.firestore {
 
         // 2. RESPALDO DE AGENCIAS CON LOS EQUIPOS ASIGNADOS
         async function exportExcelAgencies(format = 'xlsx') {
+            if (!requireBackupAccess()) return;
             if (typeof XLSX === 'undefined' && typeof window.loadLib === 'function') {
                 showToast('Preparando motor Excel...', 'info');
                 await window.loadLib('xlsx');
@@ -11930,6 +11988,7 @@ service cloud.firestore {
 
         // 3. RESPALDO GENERAL EN ORDEN CRONOLÓGICO
         async function exportExcelChronological(format = 'xlsx') {
+            if (!requireBackupAccess()) return;
             if (typeof XLSX === 'undefined' && typeof window.loadLib === 'function') {
                 showToast('Preparando motor Excel...', 'info');
                 await window.loadLib('xlsx');
@@ -11991,6 +12050,7 @@ service cloud.firestore {
 
         // COPIA DE SEGURIDAD DEL SISTEMA COMPLETO EN JSON
         async function exportJSONBackup() {
+            if (!requireBackupAccess()) return;
             if ((!_agenciesLoaded || _movementsMode !== 'full' || !_maintLoaded) && window.db) {
                 showToast('Recopilando todos los datos de la nube para respaldo completo...', 'info');
                 await Promise.all([
@@ -12072,7 +12132,7 @@ service cloud.firestore {
         }
 
         function importJSONBackup(e) {
-            if (!checkPermission('manage_system', 'Solo el JEFE DE DEPARTAMENTO TÉCNICO puede restaurar respaldos JSON.')) { e.target.value = ''; return; }
+            if (!requireBackupAccess('Solo el JEFE DE DEPARTAMENTO TÉCNICO o DESARROLLADOR pueden restaurar respaldos JSON.')) { if (e && e.target) e.target.value = ''; return; }
             const file = e.target.files[0];
             if (!file) return;
 
@@ -12127,7 +12187,7 @@ service cloud.firestore {
 
         // FUSIÓN MULTI-EQUIPO INTELIGENTE DE RESPALDOS JSON
         function mergeMultipleJSONBackups(e) {
-            if (!checkPermission('manage_system', 'Solo el JEFE DE DEPARTAMENTO TÉCNICO puede fusionar respaldos JSON.')) { e.target.value = ''; return; }
+            if (!requireBackupAccess('Solo el JEFE DE DEPARTAMENTO TÉCNICO o DESARROLLADOR pueden fusionar respaldos JSON.')) { if (e && e.target) e.target.value = ''; return; }
             const files = Array.from(e.target.files);
             if (!files || files.length === 0) return;
 
@@ -12314,6 +12374,7 @@ service cloud.firestore {
 
         // CSV RÁPIDO DE INVENTARIO
         function exportData() {
+            if (!requireBackupAccess()) return;
             let csv = 'ID,Tipo,Marca,Modelo,Color,Procesador,RAM,DiscoDuro,Serial,Estado,Agencia,Receptor,Dueño,FechaEntrada,FechaSalida,TipoMovimientoUltimaEntrega\n';
             inventory.forEach(i => {
                 csv += `"${i.id}","${i.type}","${i.brand}","${i.model}","${i.color || ''}","${i.processor || ''}","${i.ram || ''}","${i.disk || ''}","${i.serial}","${normalizeItemStatus(i.status)}","${i.agency || ''}","${i.receptor || ''}","${i.owner || ''}","${i.dateIn || '-'}","${i.dateOut || '-'}","${transactionTypeLabel(i.transactionType)}"\n`;
